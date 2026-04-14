@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.idk.ui.components.LoginBox
 import com.example.idk.ui.components.Dashboard
+import com.example.idk.ui.components.Notification
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
@@ -31,7 +32,8 @@ class MainActivity : ComponentActivity() {
 //                            Log.d("LoginTest", "User: $enteredUser, Pass: $enteredPass")
 //                        }
 //                    )
-                    Dashboard()
+//                    Dashboard()
+                    Notification()
                 }
             }
         }

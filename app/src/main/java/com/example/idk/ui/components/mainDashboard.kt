@@ -8,14 +8,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 // IMPORTANT: This import connects your code to your 'res' folder
 import com.example.idk.R
-
+import androidx.compose.ui.unit.sp
 @Composable
 fun Dashboard(){
 
@@ -25,7 +28,10 @@ fun Dashboard(){
         Spacer(modifier = Modifier.height(66.dp))
         Row(){
             Spacer(modifier = Modifier.width(25.dp))
-            Text("Hello Vedavyas!!")
+            Column() {
+                Text("Hi, Vedavyas", modifier = Modifier.padding(start = 15.dp ),fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                Text("Welcome Back!!",modifier = Modifier.padding(start = 15.dp ), fontSize = 15.sp, color = Color(red = 102, green = 102,blue=102))
+            }
             Spacer(modifier = Modifier.width(120.dp))
             if(!unread) {
                 Image(
@@ -59,7 +65,8 @@ fun Dashboard(){
             Spacer(modifier = Modifier.width(15.dp))
             Image(
                 painter = painterResource(id = R.drawable.logout),
-                contentDescription =    "logout"
+                contentDescription =    "logout",
+                modifier = Modifier.clickable{}
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -72,41 +79,56 @@ fun Dashboard(){
                 painter = painterResource(id = R.drawable.searchbar),
                 contentDescription = "SearchBar",
                 modifier = Modifier
-                    .size(width = 382.dp, 41.dp)
+                    .fillMaxWidth()
             )
             BasicTextField(
                 value = searchtext,
                 onValueChange = { searchtext = it },
                 modifier = Modifier
-                    .padding(start = 25.dp).width(330.dp),
-                singleLine = true
+                    .padding(start = 54.dp, top = 13.dp).width(330.dp),
+                singleLine = true,
+                decorationBox = { innerTextField ->
+                    if (searchtext.isEmpty()) {
+                        Text(
+                            text = "Enter where do you what to navigate to...",
+                            color = Color.Gray,
+                            fontSize = 13.sp,
+                        )
+                    }
+                    innerTextField()
+                }
             )
             Icon(
                 painter = painterResource(id = R.drawable.search_icon),
                 contentDescription = "Search_Icon",
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 11.19.dp).size(width = 18.61.dp , height = 18.61.dp)
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 56.19.dp).size(width = 18.61.dp , height = 18.61.dp).clickable{}
             )
         }
         Spacer(modifier = Modifier.height(35.dp))
         Image(
             painter = painterResource(id = R.drawable.courses),
             contentDescription = "Courses",
-            modifier = Modifier.padding(start =34.dp).size(370.dp,144.dp)
+            modifier = Modifier.fillMaxWidth().clickable{}
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.hr),
-            contentDescription = "Courses"
+            contentDescription = "Courses",
+            modifier = Modifier.fillMaxWidth().clickable{}
+
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.studentmanagement),
-            contentDescription = "Courses"
+            contentDescription = "Courses",
+            modifier = Modifier.fillMaxWidth().clickable{}
+
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.sendalerts),
-            contentDescription = "Courses"
+            contentDescription = "Courses",
+            modifier = Modifier.fillMaxWidth().clickable{}
         )
     }
 }
