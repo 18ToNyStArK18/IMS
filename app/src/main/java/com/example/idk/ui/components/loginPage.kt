@@ -8,8 +8,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 // IMPORTANT: This import connects your code to your 'res' folder
 import com.example.idk.R
@@ -22,7 +24,7 @@ fun LoginBox(
     // These 'remember' variables hold whatever the user types into the text fields
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-
+    var eye by remember { mutableStateOf(value = false) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -60,8 +62,8 @@ fun LoginBox(
                 value = username,
                 onValueChange = { username = it },
                 modifier = Modifier
-                    .width(300.dp) // Make this slightly smaller than the image width
-                    .padding(horizontal = 20.dp, vertical = 50.dp),
+                    .width(330.dp) // Make this slightly smaller than the image width
+                    .padding(horizontal = 25.dp, vertical = 50.dp),
                 singleLine = true
             )
         }
@@ -69,20 +71,35 @@ fun LoginBox(
         Spacer(modifier = Modifier.height(35.dp))
 
         //password input
-        Box() {
+        Box() { // Align content to the start by default
+            // 1. The Background Image
             Image(
                 painter = painterResource(id = R.drawable.password_input),
                 contentDescription = "Input_Password",
                 modifier = Modifier.size(width = 360.dp, height = 96.dp)
             )
+
+            // 2. The Actual Input
             BasicTextField(
                 value = password,
                 onValueChange = { password = it },
                 modifier = Modifier
-                    .width(300.dp)
-                    .padding(horizontal = 20.dp, vertical = 53.dp),
-                visualTransformation = PasswordVisualTransformation(), // Hides text
+                    .width(280.dp) // Narrowed slightly to make room for the eye on the right
+                    .padding(bottom = 23.dp, start = 25.dp).align(alignment = Alignment.BottomStart), // Adjust this to match where the Figma text start
+                visualTransformation = if (eye) VisualTransformation.None else PasswordVisualTransformation(),
                 singleLine = true
+            )
+
+            // 3. The Eye Icon
+            Icon(
+                painter = painterResource(id = R.drawable.eye_icon),
+                contentDescription = "Toggle Password Visibility",
+                // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
+                modifier = Modifier
+                    .padding(end = 20.dp, top = 10.dp,bottom = 25.dp) // Distance from the right edge
+                    .size(width = 19.95.dp, height = 12.91.dp)
+                    .align(Alignment.BottomEnd) // This puts it on the right side
+                    .clickable { eye = !eye }
             )
         }
 
@@ -94,6 +111,8 @@ fun LoginBox(
             contentDescription = "Login_button",
             modifier = Modifier.size(width = 221.dp, height = 65.dp).clickable {
                 onLoginClick(username,password)
+                username = ""
+                password = ""
             }
         )
         Spacer(modifier = Modifier.height(35.dp))
