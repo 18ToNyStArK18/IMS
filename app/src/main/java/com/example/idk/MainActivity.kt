@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import com.example.idk.ui.components.LoginBox
 import com.example.idk.ui.components.Dashboard
 import com.example.idk.ui.components.Notification
+import com.example.idk.ui.components.DetailedNotification
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
@@ -33,7 +34,8 @@ class MainActivity : ComponentActivity() {
 //                        }
 //                    )
 //                    Dashboard()
-                    Notification()
+//                    Notification()
+                      DetailedNotification()
                 }
             }
         }
