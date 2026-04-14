@@ -15,6 +15,7 @@ import com.example.idk.ui.components.Dashboard
 import com.example.idk.ui.components.Notification
 import com.example.idk.ui.components.DetailedNotification
 import com.example.idk.ui.components.NewAlert
+import com.example.idk.ui.components.Settings
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
@@ -37,7 +38,8 @@ class MainActivity : ComponentActivity() {
 //                    Dashboard()
 //                    Notification()
 //                    DetailedNotification()
-                    NewAlert()
+//                    NewAlert()
+                    Settings()
                 }
             }
         }
