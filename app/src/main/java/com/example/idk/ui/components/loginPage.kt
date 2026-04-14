@@ -85,22 +85,45 @@ fun LoginBox(
                 onValueChange = { password = it },
                 modifier = Modifier
                     .width(280.dp) // Narrowed slightly to make room for the eye on the right
-                    .padding(bottom = 23.dp, start = 25.dp).align(alignment = Alignment.BottomStart), // Adjust this to match where the Figma text start
+                    .padding(bottom = 23.dp, start = 25.dp)
+                    .align(alignment = Alignment.BottomStart), // Adjust this to match where the Figma text start
                 visualTransformation = if (eye) VisualTransformation.None else PasswordVisualTransformation(),
                 singleLine = true
             )
 
             // 3. The Eye Icon
-            Icon(
-                painter = painterResource(id = R.drawable.eye_icon),
-                contentDescription = "Toggle Password Visibility",
-                // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
-                modifier = Modifier
-                    .padding(end = 20.dp, top = 10.dp,bottom = 25.dp) // Distance from the right edge
-                    .size(width = 19.95.dp, height = 12.91.dp)
-                    .align(Alignment.BottomEnd) // This puts it on the right side
-                    .clickable { eye = !eye }
-            )
+            if(!eye) {
+                Icon(
+                    painter = painterResource(id = R.drawable.eye_icon),
+                    contentDescription = "Toggle Password Visibility",
+                    // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
+                    modifier = Modifier
+                        .padding(
+                            end = 20.dp,
+                            top = 10.dp,
+                            bottom = 25.dp
+                        ) // Distance from the right edge
+                        .size(width = 19.95.dp, height = 12.91.dp)
+                        .align(Alignment.BottomEnd) // This puts it on the right side
+                        .clickable { eye = !eye }
+                )
+            }
+            else {
+                Icon(
+                    painter = painterResource(id = R.drawable.visibility_off),
+                    contentDescription = "Toggle Password Visibility",
+                    // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
+                    modifier = Modifier
+                        .padding(
+                            end = 15.dp,
+                            top = 10.dp,
+                            bottom = 20.dp
+                        ) // Distance from the right edge
+                        .size(width = 29.95.dp, height = 22.91.dp)
+                        .align(Alignment.BottomEnd) // This puts it on the right side
+                        .clickable { eye = !eye }
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(45.dp))
@@ -109,20 +132,24 @@ fun LoginBox(
         Image(
             painter = painterResource(id = R.drawable.login_button),
             contentDescription = "Login_button",
-            modifier = Modifier.size(width = 221.dp, height = 65.dp).clickable {
-                onLoginClick(username,password)
-                username = ""
-                password = ""
-            }
+            modifier = Modifier
+                .size(width = 221.dp, height = 65.dp)
+                .clickable {
+                    onLoginClick(username, password)
+                    username = ""
+                    password = ""
+                }
         )
         Spacer(modifier = Modifier.height(35.dp))
         //signup
         Image(
             painter = painterResource(id = R.drawable.signup),
             contentDescription = "Login_button",
-            modifier = Modifier.size(width = 274.dp, height = 26.dp).clickable {
-                onLoginClick(username,password)
-            }
+            modifier = Modifier
+                .size(width = 274.dp, height = 26.dp)
+                .clickable {
+                    onLoginClick(username, password)
+                }
         )
     }
 }
