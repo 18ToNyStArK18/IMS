@@ -97,29 +97,41 @@ fun Settings(){
                     "Language 1",
                     fontSize = 16.sp,
                     modifier = Modifier
+                        .width(360.dp)
                         .padding(start = 19.dp, top = 5.dp)
-                        .clickable {}
+                        .clickable {
+                            LanguageOn = !LanguageOn
+                        }
                     )
                     Text(
                         "Language 2",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LanguageOn = !LanguageOn
+                            }
                     )
                     Text(
                         "Language 3",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LanguageOn = !LanguageOn
+                            }
                     )
                     Text(
                         "Language 4",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LanguageOn = !LanguageOn
+                            }
                     )
                 }
 
@@ -168,29 +180,41 @@ fun Settings(){
                         "Location 1",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LocationOn = !LocationOn
+                            }
                     )
                     Text(
                         "Location 2",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LocationOn = !LocationOn
+                            }
                     )
                     Text(
                         "Location 3",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LocationOn = !LocationOn
+                            }
                     )
                     Text(
                         "Location 4",
                         fontSize = 16.sp,
                         modifier = Modifier
+                            .width(360.dp)
                             .padding(start = 19.dp, top = 5.dp)
-                            .clickable {}
+                            .clickable {
+                                LocationOn = !LocationOn
+                            }
                     )
                 }
 
