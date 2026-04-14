@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/assignment-3-baroqueworks.iml" filepath="$PROJECT_DIR$/.idea/assignment-3-baroqueworks.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/IDK.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/IDK.app.androidTest.iml" />
     </modules>
   </component>
 </project>
