@@ -18,17 +18,15 @@ import com.example.idk.R
 
 @Composable
 fun LoginBox(
-    // We pass the click action as a parameter so the component stays reusable
     onLoginClick: (String, String) -> Unit
 ) {
-    // These 'remember' variables hold whatever the user types into the text fields
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var eye by remember { mutableStateOf(value = false) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp), // Overall padding from the edges of the screen
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -57,12 +55,12 @@ fun LoginBox(
                 contentDescription = "Input_MAIL",
                 modifier = Modifier.size(width = 360.dp, height = 91.dp)
             )
-            // This is the actual functional input
+
             BasicTextField(
                 value = username,
                 onValueChange = { username = it },
                 modifier = Modifier
-                    .width(330.dp) // Make this slightly smaller than the image width
+                    .width(330.dp)
                     .padding(horizontal = 25.dp, vertical = 50.dp),
                 singleLine = true
             )
@@ -71,8 +69,7 @@ fun LoginBox(
         Spacer(modifier = Modifier.height(35.dp))
 
         //password input
-        Box() { // Align content to the start by default
-            // 1. The Background Image
+        Box() {
             Image(
                 painter = painterResource(id = R.drawable.password_input),
                 contentDescription = "Input_Password",
@@ -84,9 +81,9 @@ fun LoginBox(
                 value = password,
                 onValueChange = { password = it },
                 modifier = Modifier
-                    .width(280.dp) // Narrowed slightly to make room for the eye on the right
+                    .width(280.dp)
                     .padding(bottom = 23.dp, start = 25.dp)
-                    .align(alignment = Alignment.BottomStart), // Adjust this to match where the Figma text start
+                    .align(alignment = Alignment.BottomStart),
                 visualTransformation = if (eye) VisualTransformation.None else PasswordVisualTransformation(),
                 singleLine = true
             )
@@ -96,15 +93,14 @@ fun LoginBox(
                 Icon(
                     painter = painterResource(id = R.drawable.eye_icon),
                     contentDescription = "Toggle Password Visibility",
-                    // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
                     modifier = Modifier
                         .padding(
                             end = 20.dp,
                             top = 10.dp,
                             bottom = 25.dp
-                        ) // Distance from the right edge
+                        )
                         .size(width = 19.95.dp, height = 12.91.dp)
-                        .align(Alignment.BottomEnd) // This puts it on the right side
+                        .align(Alignment.BottomEnd)
                         .clickable { eye = !eye }
                 )
             }
@@ -112,15 +108,14 @@ fun LoginBox(
                 Icon(
                     painter = painterResource(id = R.drawable.visibility_off),
                     contentDescription = "Toggle Password Visibility",
-                    // Give it a tint if it's an SVG icon, or use Color.Unspecified to keep Figma color
                     modifier = Modifier
                         .padding(
                             end = 15.dp,
                             top = 10.dp,
                             bottom = 20.dp
-                        ) // Distance from the right edge
+                        )
                         .size(width = 29.95.dp, height = 22.91.dp)
-                        .align(Alignment.BottomEnd) // This puts it on the right side
+                        .align(Alignment.BottomEnd)
                         .clickable { eye = !eye }
                 )
             }

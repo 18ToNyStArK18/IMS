@@ -1,0 +1,94 @@
+package com.example.idk.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.example.idk.R
+import androidx.compose.foundation.text.BasicTextField
+
+@Composable
+fun NewAlert() {
+
+    var title by remember{mutableStateOf(value = "")}
+    var content by remember { mutableStateOf("") }
+    Column(){
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.back),
+                contentDescription = "back",
+                modifier = Modifier
+                    .padding(start = 30.dp, top = 48.dp)
+                    .size(45.dp)
+                    .clickable { }
+            )
+            Spacer(modifier = Modifier.width(102.dp))
+            Image(
+                painter = painterResource(id = R.drawable.new_alert),
+                contentDescription = "Notifications",
+                modifier = Modifier
+                    .padding(top = 50.dp),
+                contentScale = ContentScale.FillWidth
+            )
+        }
+
+        Spacer(modifier = Modifier.height(36.dp))
+        Box(){
+            Image(
+            painter = painterResource(id = R.drawable.alerttitle),
+            contentDescription = "AlertTitle",
+            modifier = Modifier
+                .padding(start = 40.dp),
+            contentScale = ContentScale.FillWidth
+            )
+            BasicTextField(
+                value = title,
+                onValueChange = { title = it },
+                modifier = Modifier
+                    .width(380.dp)
+                    .padding(start = 65.dp, bottom = 50.dp , top = 55.dp),
+                singleLine = true
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Box() {
+            Image(
+                painter = painterResource(id = R.drawable.alertbody),
+                contentDescription = "AlertTitle",
+                modifier = Modifier
+                    .padding(start = 40.dp),
+                contentScale = ContentScale.FillWidth
+            )
+            BasicTextField(
+                value = content,
+                onValueChange = { content = it },
+                modifier = Modifier
+                    .width(380.dp)
+                    .height(150.dp)
+                    .padding(start = 65.dp, bottom = 50.dp , top = 50.dp),
+                maxLines = 8
+            )
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        Image(
+            painter = painterResource(id= R.drawable.sendalertbutton),
+            contentDescription = "Send Alert Button",
+            modifier = Modifier.padding(start = 25.dp, bottom = 50.dp).clickable{}
+        )
+
+    }
+
+
+
+
+}
+
