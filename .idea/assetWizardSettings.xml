@@ -19,8 +19,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="add_row" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/Add Row.svg" />
+                            <entry key="outputName" value="add" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/Add.svg" />
                           </map>
                         </option>
                       </PersistentState>
