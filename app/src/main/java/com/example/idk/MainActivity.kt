@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
 //                            Log.d("LoginTest", "User: $enteredUser, Pass: $enteredPass")
 //                        }
 //                    )
-//                    Dashboard()
+                    Dashboard()
 //                    Notification()
 //                    DetailedNotification()
 //                    NewAlert()
@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
 //                    CourseDetiledPage()
 //                    NewEmployeeForm()
 //                    NewPayroll()
-                    Courses()
+//                    Courses()
                 }
             }
         }

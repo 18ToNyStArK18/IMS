@@ -54,7 +54,7 @@ fun Dashboard(){
             Spacer(modifier = Modifier.width(15.dp))
 
             Image(
-                painter = painterResource(id = R.drawable.settings),
+                painter = painterResource(id = R.drawable.settingsicon),
                 contentDescription = "settings",
                 modifier = Modifier
                     .size(34.dp, 34.dp)
