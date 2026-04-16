@@ -17,6 +17,7 @@ import com.example.idk.ui.components.DetailedNotification
 import com.example.idk.ui.components.NewAlert
 import com.example.idk.ui.components.Settings
 import com.example.idk.ui.components.CourseDetiledPage
+import com.example.idk.ui.components.Courses
 import com.example.idk.ui.components.NewEmployeeForm
 import com.example.idk.ui.components.NewPayroll
 import com.example.idk.ui.theme.Pink40
@@ -45,7 +46,8 @@ class MainActivity : ComponentActivity() {
 //                    Settings()
 //                    CourseDetiledPage()
 //                    NewEmployeeForm()
-                    NewPayroll()
+//                    NewPayroll()
+                    Courses()
                 }
             }
         }
