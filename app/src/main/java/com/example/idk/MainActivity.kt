@@ -20,6 +20,7 @@ import com.example.idk.ui.components.CourseDetiledPage
 import com.example.idk.ui.components.Courses
 import com.example.idk.ui.components.NewEmployeeForm
 import com.example.idk.ui.components.NewPayroll
+import com.example.idk.ui.components.Students
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
@@ -39,7 +40,7 @@ class MainActivity : ComponentActivity() {
 //                            Log.d("LoginTest", "User: $enteredUser, Pass: $enteredPass")
 //                        }
 //                    )
-                    Dashboard()
+//                    Dashboard()
 //                    Notification()
 //                    DetailedNotification()
 //                    NewAlert()
@@ -48,6 +49,7 @@ class MainActivity : ComponentActivity() {
 //                    NewEmployeeForm()
 //                    NewPayroll()
 //                    Courses()
+                    Students()
                 }
             }
         }
