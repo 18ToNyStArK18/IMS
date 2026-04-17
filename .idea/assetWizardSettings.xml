@@ -19,8 +19,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="close" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/close.svg" />
+                            <entry key="outputName" value="payslipcard" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/PayslipCard.svg" />
                           </map>
                         </option>
                       </PersistentState>

@@ -259,7 +259,7 @@ fun Students() {
                 ) {
                     Text("Filter By", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Image(
-                        painter = painterResource(id = R.drawable.close), // Your close SVG
+                        painter = painterResource(id = R.drawable.close),
                         contentDescription = "Close",
                         modifier = Modifier
                             .size(24.dp)

@@ -20,6 +20,7 @@ import com.example.idk.ui.components.CourseDetiledPage
 import com.example.idk.ui.components.Courses
 import com.example.idk.ui.components.NewEmployeeForm
 import com.example.idk.ui.components.NewPayroll
+import com.example.idk.ui.components.PaySlips
 import com.example.idk.ui.components.Students
 import com.example.idk.ui.theme.Pink40
 
@@ -49,7 +50,8 @@ class MainActivity : ComponentActivity() {
 //                    NewEmployeeForm()
 //                    NewPayroll()
 //                    Courses()
-                    Students()
+//                    Students()
+                    PaySlips()
                 }
             }
         }
