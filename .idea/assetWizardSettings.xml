@@ -19,8 +19,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="delete" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/delete.svg" />
+                            <entry key="outputName" value="papers" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/Papers.svg" />
                           </map>
                         </option>
                       </PersistentState>

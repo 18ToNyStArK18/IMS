@@ -217,7 +217,7 @@ fun Courses() {
 
 @Composable
 fun CourseCard(data: CourseDataForCard) {
-    Box(modifier = Modifier.fillMaxWidth().clickable{}.padding(start = 20.dp,bottom = 20.dp)) {
+    Box(modifier = Modifier.fillMaxWidth().clickable{}.padding(start = 30.dp,bottom = 20.dp)) {
         Image(
             painter = painterResource(id = R.drawable.coursecard),
             contentDescription = null,
