@@ -22,38 +22,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
 
-data class EmployeeDetailsClass(
-    val name: String,
-    val qualifications: String,
-    val designation: String,
-    val salary: String,
-    val employmentType: String,
-    val status: String,
-    val department: String,
-    val papersPublished: String,
-    val leavesLeft: String,
-    val currentCourses: List<CourseData>
-)
 
-val drVedaVyas = EmployeeDetailsClass(
-    name = "Dr. Veda Vyas",
-    qualifications = "B.Tech, M.Tech, PhD",
-    designation = "Professor",
-    salary = "30 LPA",
-    employmentType = "Permanent",
-    status = "Active",
-    department = "Department of Maths",
-    papersPublished = "35",
-    leavesLeft = "17",
-    currentCourses = listOf(
-        allCourses[0],
-        allCourses[1]
-    )
-)
+
+
 
 @Composable
-fun EmployeeDetails(onBack: () -> Unit) {
-
+fun EmployeeDetails(data: EmployeeDetailsClass , onBack: () -> Unit , onCourseClick: (String) -> Unit) {
+    val enrolledCourses = remember(data.currentCourses) {
+        data.currentCourses
+            .split(",")
+            .map { it.trim() }
+            .mapNotNull { code ->
+                allCourses.find { it.courseCode == code }
+            }
+    }
     Column() {
         Box(
             modifier = Modifier
@@ -78,7 +60,7 @@ fun EmployeeDetails(onBack: () -> Unit) {
             )
         }
         Spacer(modifier = Modifier.height(27.dp))
-        EmpdetailsCard()
+        EmpdetailsCard(data)
         Spacer(modifier = Modifier.height(37.dp))
 
 
@@ -96,15 +78,16 @@ fun EmployeeDetails(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(0.dp),
             horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            itemsIndexed(drVedaVyas.currentCourses) { index , data ->
-                CourseCard(data, onClick = {})
+
+            itemsIndexed(enrolledCourses) { index , data ->
+                CourseCard(data, onClick = {onCourseClick(data.courseCode)})
             }
         }
     }
 }
 
 @Composable
-fun EmpdetailsCard() {
+fun EmpdetailsCard(data: EmployeeDetailsClass) {
     Box(modifier = Modifier.padding(start = 35.dp)) {
         Image(
             painter = painterResource(id = R.drawable.empdetailscard),
@@ -112,7 +95,7 @@ fun EmpdetailsCard() {
         )
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
             Text(
-                drVedaVyas.name,
+                data.name,
                 modifier = Modifier
                     .padding(start = 14.dp, top = 14.dp)
                     .width(180.dp),
@@ -121,7 +104,7 @@ fun EmpdetailsCard() {
                 lineHeight = 25.sp
             )
             Text(
-                drVedaVyas.qualifications,
+                data.qualifications,
                 modifier = Modifier
                     .padding(start = 18.dp)
                     .width(180.dp),
@@ -139,18 +122,18 @@ fun EmpdetailsCard() {
         ) {
             Row(
             ) {
-                DetailBox(text = drVedaVyas.designation)
-                DetailBox(text = drVedaVyas.salary)
+                DetailBox(text = data.designation)
+                DetailBox(text = data.salary)
             }
 
             Row(
             ) {
-                DetailBox(text = drVedaVyas.employmentType)
-                DetailBox(text = drVedaVyas.status)
+                DetailBox(text = data.employmentType)
+                DetailBox(text = data.status)
             }
 
             DetailBox(
-                text = drVedaVyas.department,
+                text = data.department,
                 isWide = true
             )
         }
@@ -161,7 +144,7 @@ fun EmpdetailsCard() {
 
                 )
             Text(
-                text = drVedaVyas.papersPublished,
+                text = data.papersPublished,
                 fontSize = 35.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White,
@@ -179,7 +162,7 @@ fun EmpdetailsCard() {
 
                 )
             Text(
-                text = drVedaVyas.leavesLeft,
+                text = data.leavesLeft,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier

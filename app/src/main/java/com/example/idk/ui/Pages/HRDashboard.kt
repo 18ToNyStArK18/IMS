@@ -26,7 +26,12 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 
 @Composable
-fun HRDashboard(onBack: () -> Unit) {
+fun HRDashboard(onBack: () -> Unit,
+                onAddEmployeeClick: () -> Unit,
+                onPayrollClick: () -> Unit,
+                onEmployeeListClick: () -> Unit,
+                onPaySlipsClick: () -> Unit,
+                onLeavesClick: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(30.dp)) {
         Box(
             modifier = Modifier
@@ -58,12 +63,12 @@ fun HRDashboard(onBack: () -> Unit) {
             Image(
                 painter = painterResource(id = R.drawable.addempbutton),
                 contentDescription = null,
-                modifier = Modifier.clickable {}
+                modifier = Modifier.clickable {onAddEmployeeClick()}
             )
             Image(
                 painter = painterResource(id = R.drawable.payrollbutton),
                 contentDescription = null,
-                modifier = Modifier.clickable {}
+                modifier = Modifier.clickable {onPayrollClick()}
             )
         }
         Row(
@@ -73,7 +78,7 @@ fun HRDashboard(onBack: () -> Unit) {
             Image(
                 painter = painterResource(id = R.drawable.employeebutton),
                 contentDescription = null,
-                modifier = Modifier.clickable {}
+                modifier = Modifier.clickable {onEmployeeListClick()}
 
             )
         }
@@ -84,7 +89,7 @@ fun HRDashboard(onBack: () -> Unit) {
             Image(
                 painter = painterResource(id = R.drawable.allpayslipbutton),
                 contentDescription = null,
-                modifier = Modifier.clickable {}
+                modifier = Modifier.clickable {onPaySlipsClick()}
 
             )
         }
@@ -95,7 +100,7 @@ fun HRDashboard(onBack: () -> Unit) {
             Image(
                 painter = painterResource(id = R.drawable.leavebutton),
                 contentDescription = null,
-                modifier = Modifier.clickable {}
+                modifier = Modifier.clickable {onLeavesClick()}
 
             )
         }

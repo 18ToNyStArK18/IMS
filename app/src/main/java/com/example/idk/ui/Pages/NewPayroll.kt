@@ -229,16 +229,31 @@ fun NewPayroll(onBack: () -> Unit){
         Image(
             painter = painterResource(id = R.drawable.add),
             contentDescription = "Add New Employee",
-            modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable{
-                Id =""
-                BasicPay =""
-                HRA =""
-                Travel =""
-                PF =""
-                TDS =""
-                AccountNumber = ""
-                IFSCCode  =""
-                StartDay  =""
+            modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable {
+                val employee = globalEmployees.find { it.empId == Id }
+                if (employee != null) {
+                    val basic = BasicPay.toDoubleOrNull() ?: 0.0
+                    val hra = HRA.toDoubleOrNull() ?: 0.0
+                    val travel = Travel.toDoubleOrNull() ?: 0.0
+                    val pf = PF.toDoubleOrNull() ?: 0.0
+                    val tds = TDS.toDoubleOrNull() ?: 0.0
+
+                    val totalNet = (basic + hra + travel) - (pf + tds)
+
+                    val newPaySlip = PaySlipClass(
+                        empName = employee.name,
+                        department = employee.department,
+                        designation = employee.designation,
+                        netAmount = totalNet.toString(),
+                        startDate = StartDay,
+                        empId = Id,
+                        status = "Pending",
+                        IFSC = IFSCCode,
+                        BankNumber = AccountNumber
+                    )
+                    paySlipList.add(newPaySlip)
+                }
+                onBack()
             }
         )
     }

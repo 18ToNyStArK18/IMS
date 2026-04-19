@@ -28,33 +28,106 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
-data class EmployeeClass(
-    val empName: String,
-    val empId: String,
+
+data class EmployeeDetailsClass(
+    val name: String,
+    val qualifications: String,
     val designation: String,
-    var status: String
+    val salary: String,
+    val employmentType: String,
+    val status: String,
+    val department: String,
+    val papersPublished: String,
+    val leavesLeft: String,
+    val currentCourses: String,
+    val empId : String,
+    val contactEmail: String,
 )
-val employeeList = listOf(
-    EmployeeClass("Eren Yeager", "SC-001", "TA", "Active"),
-    EmployeeClass("Mikasa Ackerman", "SC-002", "TA", "Active"),
-    EmployeeClass("Armin Arlert", "SC-003", "AsstProf", "Active"),
-    EmployeeClass("Levi Ackerman", "SC-004", "AsstProf", "Active"),
-    EmployeeClass("Erwin Smith", "SC-005", "Prof", "Inactive"),
-    EmployeeClass("Hange Zoë", "SC-006", "Prof", "Inactive"),
-    EmployeeClass("Jean Kirstein", "SC-007", "TA", "Active"),
-    EmployeeClass("Sasha Blouse", "SC-008", "TA", "Inactive"),
-    EmployeeClass("Connie Springer", "SC-009", "TA", "Active"),
-    EmployeeClass("Reiner Braun", "MA-101", "AsstProf", "Inactive")
+val globalEmployees = mutableListOf<EmployeeDetailsClass>(
+    EmployeeDetailsClass(
+        name = "Erwin Smith",
+        qualifications = "PhD in Political Strategy",
+        designation = "Prof",
+        salary = "5,00,000",
+        employmentType = "Permanent",
+        status = "Active",
+        department = "Administration",
+        papersPublished = "15",
+        leavesLeft = "5",
+        currentCourses = "CS4.201",
+        empId = "1",
+        contactEmail = "abc@gmail.com"
+    ),
+
+    EmployeeDetailsClass(
+        name = "Hange Zoë",
+        qualifications = "PhD in Experimental Biology",
+        designation = "Prof",
+        salary = "4,50,000",
+        employmentType = "Permanent",
+        status = "Active",
+        department = "Science & Research",
+        papersPublished = "42",
+        leavesLeft = "2",
+        currentCourses = "CS4.201",
+        empId = "2",
+        contactEmail = "abc@gmail.com"
+        ),
+
+    EmployeeDetailsClass(
+        name = "Levi Ackerman",
+        qualifications = "Special Operations Certification",
+        designation = "TA",
+        salary = "4,00,000",
+        employmentType = "Contract",
+        status = "Active",
+        department = "Security",
+        papersPublished = "0",
+        leavesLeft = "30",
+        currentCourses = "CS7.302 , CS4.201",
+        empId = "3",
+        contactEmail = "abc@gmail.com"
+    ),
+
+    EmployeeDetailsClass(
+        name = "Armin Arlert",
+        qualifications = "MS in Strategic Studies",
+        designation = "AsstProf",
+        salary = "3,00,000",
+        employmentType = "Permanent",
+        status = "Active",
+        department = "Library & Information",
+        papersPublished = "12",
+        leavesLeft = "15",
+        currentCourses = "CS7.302",
+        empId = "4",
+        contactEmail = "abc@gmail.com"
+    ),
+
+    EmployeeDetailsClass(
+        name = "Dot Pyxis",
+        qualifications = "Honorary Doctorate in Military Science",
+        designation = "AsstProf",
+        salary = "3,50,000",
+        employmentType = "Part-time",
+        status = "Active",
+        department = "Management",
+        papersPublished = "5",
+        leavesLeft = "20",
+        currentCourses = "CS7.302",
+        empId = "5",
+        contactEmail = "abc@gmail.com"
+    )
 )
 @Composable
-fun Employee(onBack: () -> Unit){
+fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
-    val employees = remember { employeeList.toMutableStateList() }
+    val employees = remember { globalEmployees.toMutableStateList() }
     val filterStatus = remember { mutableStateListOf<String>() }
     val filterDesignation = remember { mutableStateListOf<String>() }
     val employeeFilter = employees.filter { employee ->
-        val matchesSearch = employee.empName.contains(searchtext, ignoreCase = true) ||
+        val matchesSearch = employee.name.contains(searchtext, ignoreCase = true) ||
                 employee.empId.contains(searchtext) || searchtext == ""
         val matchesFilterStatus = filterStatus.isEmpty() || filterStatus.contains(employee.status)
         val matchesFilterDesignation = filterDesignation.isEmpty() || filterDesignation.contains(employee.designation)
@@ -199,22 +272,24 @@ fun Employee(onBack: () -> Unit){
                     val index = employees.indexOf(Leave)
                     if (index != -1) {
                         employees.removeAt(index)
+                        val globalIndex = globalEmployees.indexOf(Leave)
+                        globalEmployees.removeAt(globalIndex)
                     }
-                })
+                }, onClick = {onEmployeeClick(Leave.empId)})
             }
         }
     }
 }
 @Composable
-fun EmployeeCard(data: EmployeeClass, onDelete: (String) -> Unit) {
+fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit , onClick: ()->Unit) {
     Row(modifier = Modifier.padding(start = 25.dp).fillMaxWidth()){
-        Box(){
+        Box(modifier = Modifier.clickable{onClick()}){
             Image(
                 painter = painterResource(id = R.drawable.employeecard),
                 contentDescription = null
             )
             Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.width(340.dp)){
-                Text(data.empName, fontSize = 12.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(100.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
+                Text(data.name, fontSize = 12.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(100.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
                 Text(data.empId, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(50.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
                 Text(data.designation, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(65.dp).padding(top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
                 Text(data.status, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(60.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)

@@ -87,7 +87,7 @@ fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseCli
             verticalArrangement = Arrangement.spacedBy(0.dp),
             horizontalArrangement = Arrangement.spacedBy(0.dp), 
         ) {
-            items(drVedaVyas.currentCourses) { data ->
+            items(data.currentCourses) { data ->
                 CourseCard(data, onClick = {onCourseClick(data.courseCode)})
             }
         }

@@ -35,106 +35,60 @@ data class LeaveClass(
     var status: String
 )
 
-val LeaveList = listOf(
+val LeaveList = mutableListOf<LeaveClass>(
     LeaveClass(
-        empName = "Kakashi Hatake",
-        empId = "666001",
-        department = "Tactical Arts",
-        designation = "Sixth Hokage",
-        startDate = "01-02-2026",
-        endDate = "02-02-2027",
-        reason = "Extended research for the latest 'Icha Icha' novel tactics.",
-        status = "Accepted"
-    ),
-    LeaveClass(
-        empName = "Naruto Uzumaki",
-        empId = "777007",
-        department = "Public Relations",
-        designation = "Seventh Hokage",
-        startDate = "15-05-2026",
-        endDate = "20-05-2026",
-        reason = "Family vacation at the Hidden Leaf Hot Springs.",
-        status = "Accepted"
-    ),
-    LeaveClass(
-        empName = "Sasuke Uchiha",
-        empId = "000999",
-        department = "Intelligence",
-        designation = "Shadow Shinobi",
-        startDate = "10-06-2026",
-        endDate = "10-12-2026",
-        reason = "Investigating extra-dimensional threats in the Otsutsuki realm.",
-        status = "Pending"
-    ),
-    LeaveClass(
-        empName = "Sakura Haruno",
-        empId = "111222",
-        department = "Medical Sciences",
-        designation = "Head Surgeon",
-        startDate = "12-04-2026",
-        endDate = "14-04-2026",
-        reason = "Medical conference in the Land of Iron.",
-        status = "Accepted"
-    ),
-    LeaveClass(
-        empName = "Shikamaru Nara",
-        empId = "001337",
-        department = "Strategic Planning",
-        designation = "Chief Advisor",
-        startDate = "01-07-2026",
-        endDate = "03-07-2026",
-        reason = "Mandatory rest. Being a genius is such a drag.",
-        status = "Accepted"
-    ),
-    LeaveClass(
-        empName = "Might Guy",
-        empId = "888888",
-        department = "Physical Education",
-        designation = "Lead Instructor",
-        startDate = "20-08-2026",
-        endDate = "25-08-2026",
-        reason = "Intense youth recovery and training for a 500-lap handstand challenge.",
-        status = "Pending"
-    ),
-    LeaveClass(
-        empName = "Tsunade Senju",
-        empId = "000005",
+        empName = "Erwin Smith",
+        empId = "1",
         department = "Administration",
-        designation = "Professor Emeritus",
-        startDate = "05-09-2026",
-        endDate = "15-09-2026",
-        reason = "Urgent business trip to the Tanzaku Quarters (Gambling).",
-        status = "Rejected"
-    ),
-    LeaveClass(
-        empName = "Itachi Uchiha",
-        empId = "042069",
-        department = "Security Systems",
-        designation = "Network Analyst",
-        startDate = "11-11-2026",
-        endDate = "12-11-2026",
-        reason = "Annual eye checkup for visual fatigue.",
+        designation = "Prof",
+        startDate = "25-04-2026",
+        endDate = "30-04-2026",
+        reason = "Diplomatic meeting with the Royal Government regarding campus funding.",
         status = "Accepted"
     ),
+
     LeaveClass(
-        empName = "Rock Lee",
-        empId = "999999",
-        department = "Physical Education",
-        designation = "Senior Instructor",
-        startDate = "10-10-2026",
-        endDate = "11-10-2026",
-        reason = "Joining Guy Sensei on his youthful recovery journey.",
+        empName = "Hange Zoë",
+        empId = "2",
+        department = "Science & Research",
+        designation = "Prof",
+        startDate = "22-04-2026",
+        endDate = "24-04-2026",
+        reason = "Off-site field research on 'Abnormal' biological specimens.",
         status = "Pending"
     ),
+
     LeaveClass(
-        empName = "Orochimaru",
-        empId = "000002",
-        department = "Biological Research",
-        designation = "Guest Lecturer",
-        startDate = "31-10-2026",
-        endDate = "01-11-2026",
-        reason = "Field trip to collect rare botanical specimens.",
+        empName = "Levi Ackerman",
+        empId = "3",
+        department = "Security",
+        designation = "TA",
+        startDate = "21-04-2026",
+        endDate = "21-04-2026",
+        reason = "Complete sanitization of the South Wing. Deep cleaning required.",
+        status = "Accepted"
+    ),
+
+    LeaveClass(
+        empName = "Armin Arlert",
+        empId = "4",
+        department = "Library & Information",
+        designation = "AsstProf",
+        startDate = "01-05-2026",
+        endDate = "05-05-2026",
+        reason = "Archival research at the coastal outpost library.",
         status = "Pending"
+    ),
+
+    LeaveClass(
+        empName = "Dot Pyxis",
+        empId = "5",
+        department = "Management",
+        designation = "AsstProf",
+        startDate = "28-04-2026",
+        endDate = "29-04-2026",
+        reason = "Regional Chess Tournament and Strategic Consultation.",
+        status = "Rejected"
     )
 )
 
@@ -277,6 +231,24 @@ fun Leaves(onBack: () -> Unit) {
                     val index = slips.indexOf(Leave)
                     if (index != -1) {
                         slips[index] = Leave.copy(status = newStatus)
+                        val globalIndex = LeaveList.indexOf(Leave)
+                        LeaveList[globalIndex] = Leave.copy(status = newStatus)
+                    }
+                    if (newStatus == "Accepted") {
+                        val empIndex = globalEmployees.indexOfFirst { it.empId == Leave.empId }
+
+                        if (empIndex != -1) {
+                            globalEmployees[empIndex] = globalEmployees[empIndex].copy(status = "Inactive")
+
+                        }
+                    }
+                    else {
+                        val empIndex = globalEmployees.indexOfFirst { it.empId == Leave.empId }
+
+                        if (empIndex != -1) {
+                            globalEmployees[empIndex] = globalEmployees[empIndex].copy(status = "Active")
+
+                        }
                     }
                 })
             }

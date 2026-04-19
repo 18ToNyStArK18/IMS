@@ -82,7 +82,14 @@ fun NewAlert(onBack: () -> Unit) {
         Image(
             painter = painterResource(id= R.drawable.sendalertbutton),
             contentDescription = "Send Alert Button",
-            modifier = Modifier.padding(start = 25.dp, bottom = 50.dp).clickable{}
+            modifier = Modifier.padding(start = 25.dp, bottom = 50.dp).clickable{
+                val alert = NotificationData(
+                    title = title,
+                    message = content,
+                )
+                globalNotifications.add(alert)
+                onBack()
+            }
         )
 
     }

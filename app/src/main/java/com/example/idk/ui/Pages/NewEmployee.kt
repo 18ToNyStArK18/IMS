@@ -30,7 +30,10 @@ fun NewEmployeeForm(onBack: () -> Unit){
     var Role by remember { mutableStateOf(value = "") }
     var Department by remember { mutableStateOf(value = "") }
     var Salary by remember { mutableStateOf(value = "") }
-    var JoiningDate by remember { mutableStateOf(value = "") }
+    var papersPublished by remember { mutableStateOf(value = "") }
+    var courses by remember { mutableStateOf(value = "") }
+    var type by remember { mutableStateOf(value = "") }
+    var qualifications by remember { mutableStateOf(value = "") }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){
         Box(
             modifier = Modifier
@@ -111,25 +114,22 @@ fun NewEmployeeForm(onBack: () -> Unit){
         }
         Spacer(Modifier.height(15.dp))
 
-        //Contact Mumber
-        Text("Contact Number",modifier = Modifier.padding(start = 40.dp))
+        //Qualifications
+        Text("Qualifications",modifier = Modifier.padding(start = 40.dp))
         Spacer(Modifier.height(10.dp))
         Box(modifier = Modifier.padding(start = 40.dp)){
             Image(
                 painter = painterResource(id = R.drawable.inputfield),
                 contentDescription = null
             )
-            Box() {
-                Text("+91 ", modifier = Modifier.padding(start = 25.dp,top = 14.dp))
-                BasicTextField(
-                    value = ContactNumber,
-                    onValueChange = { ContactNumber = it },
-                    modifier = Modifier
-                        .width(350.dp)
-                        .padding(horizontal = 70.dp, vertical = 18.dp),
-                    singleLine = true
-                )
-            }
+            BasicTextField(
+                value =qualifications,
+                onValueChange = { qualifications = it },
+                modifier = Modifier
+                    .width(350.dp)
+                    .padding(horizontal = 25.dp, vertical = 18.dp),
+                singleLine = true
+            )
         }
         Spacer(Modifier.height(15.dp))
 
@@ -190,8 +190,8 @@ fun NewEmployeeForm(onBack: () -> Unit){
         }
         Spacer(Modifier.height(15.dp))
 
-        //Joning date
-        Text("Joining Date(dd-mm-yyyy)",modifier = Modifier.padding(start = 40.dp))
+        //Papers Publised
+        Text("Papers published",modifier = Modifier.padding(start = 40.dp))
         Spacer(Modifier.height(10.dp))
         Box(modifier = Modifier.padding(start = 40.dp)){
             Image(
@@ -199,8 +199,46 @@ fun NewEmployeeForm(onBack: () -> Unit){
                 contentDescription = null
             )
             BasicTextField(
-                value = JoiningDate,
-                onValueChange = { JoiningDate = it },
+                value = papersPublished,
+                onValueChange = { papersPublished = it },
+                modifier = Modifier
+                    .width(350.dp)
+                    .padding(horizontal = 25.dp, vertical = 18.dp),
+                singleLine = true
+            )
+        }
+        Spacer(Modifier.height(15.dp))
+
+        //Courses
+        Text("Courses Taken(comma seperated)",modifier = Modifier.padding(start = 40.dp))
+        Spacer(Modifier.height(10.dp))
+        Box(modifier = Modifier.padding(start = 40.dp)){
+            Image(
+                painter = painterResource(id = R.drawable.inputfield),
+                contentDescription = null
+            )
+            BasicTextField(
+                value = courses,
+                onValueChange = { courses = it },
+                modifier = Modifier
+                    .width(350.dp)
+                    .padding(horizontal = 25.dp, vertical = 18.dp),
+                singleLine = true
+            )
+        }
+        Spacer(Modifier.height(15.dp))
+
+        //Type
+        Text("Type ",modifier = Modifier.padding(start = 40.dp))
+        Spacer(Modifier.height(10.dp))
+        Box(modifier = Modifier.padding(start = 40.dp)){
+            Image(
+                painter = painterResource(id = R.drawable.inputfield),
+                contentDescription = null
+            )
+            BasicTextField(
+                value =type,
+                onValueChange = { type = it },
                 modifier = Modifier
                     .width(350.dp)
                     .padding(horizontal = 25.dp, vertical = 18.dp),
@@ -212,14 +250,22 @@ fun NewEmployeeForm(onBack: () -> Unit){
             painter = painterResource(id = R.drawable.add),
             contentDescription = "Add New Employee",
             modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable{
-                FirstName=""
-                LastName=""
-                ContactNumber=""
-                ContactEmail=""
-                Role =""
-                Department = ""
-                Salary = ""
-                JoiningDate = ""
+                val emp = EmployeeDetailsClass(
+                    name = FirstName + LastName,
+                    qualifications = qualifications,
+                    designation = Role,
+                    salary = Salary,
+                    employmentType = type,
+                    status = "Active",
+                    department = Department,
+                    papersPublished = papersPublished,
+                    leavesLeft = "30",
+                    currentCourses = courses,
+                    empId = (globalEmployees.size+ 1).toString(),
+                    contactEmail = ContactEmail
+                )
+                globalEmployees.add(emp)
+                onBack()
             }
         )
     }

@@ -30,99 +30,58 @@ data class PaySlipClass(
     val netAmount: String,
     val startDate: String,
     val empId: String,
-    var status: String
+    var status: String,
+    var IFSC: String,
+    var BankNumber: String,
 )
 
-val paySlipList = listOf(
+val paySlipList = mutableListOf<PaySlipClass>(
     PaySlipClass(
-        empName = "Kakashi Hatake",
-        department = "Tactical Arts",
-        designation = "Sixth Hokage",
-        netAmount = "15,50,000",
-        startDate = "01-10-2025",
-        empId = "666001",
-        status = "Accepted"
-    ),
-    PaySlipClass(
-        empName = "Naruto Uzumaki",
-        department = "Public Relations",
-        designation = "Seventh Hokage",
-        netAmount = "20,00,000",
-        startDate = "10-10-2025",
-        empId = "777007",
-        status = "Accepted"
-    ),
-    PaySlipClass(
-        empName = "Sasuke Uchiha",
-        department = "Intelligence",
-        designation = "Shadow Shinobi",
-        netAmount = "12,00,000",
-        startDate = "23-07-2025",
-        empId = "000999",
-        status = "Pending"
-    ),
-    PaySlipClass(
-        empName = "Sakura Haruno",
-        department = "Medical Sciences",
-        designation = "Head Surgeon",
-        netAmount = "14,00,000",
-        startDate = "28-03-2025",
-        empId = "111222",
-        status = "Accepted"
-    ),
-    PaySlipClass(
-        empName = "Shikamaru Nara",
-        department = "Strategic Planning",
-        designation = "Chief Advisor",
-        netAmount = "18,00,000",
-        startDate = "22-09-2025",
-        empId = "001337",
-        status = "Accepted"
-    ),
-    PaySlipClass(
-        empName = "Jiraiya",
-        department = "Literature & Arts",
-        designation = "Senior Researcher",
-        netAmount = "08,50,000",
-        startDate = "11-11-2024",
-        empId = "000003",
-        status = "Rejected" // Probably too busy traveling!
-    ),
-    PaySlipClass(
-        empName = "Tsunade Senju",
+        empName = "Erwin Smith",
         department = "Administration",
-        designation = "Professor Emeritus",
-        netAmount = "19,00,000",
-        startDate = "02-08-2024",
-        empId = "000005",
-        status = "Accepted"
+        designation = "Prof",
+        netAmount = "400000.00",
+        startDate = "01-04-2026",
+        empId = "1",
+        status = "Processed",
+        IFSC = "SCBK0000001",
+        BankNumber = "1234567"
     ),
+
     PaySlipClass(
-        empName = "Itachi Uchiha",
-        department = "Security Systems",
-        designation = "Network Analyst",
-        netAmount = "13,00,000",
-        startDate = "09-06-2025",
-        empId = "042069",
-        status = "Accepted"
+        empName = "Hange Zoë",
+        department = "Science & Research",
+        designation = "Prof",
+        netAmount = "350000.00",
+        startDate = "01-04-2026",
+        empId = "2",
+        status = "Pending",
+        IFSC = "SCBK0000002",
+        BankNumber = "1234567"
     ),
+
     PaySlipClass(
-        empName = "Might Guy",
-        department = "Physical Education",
-        designation = "Lead Instructor",
-        netAmount = "11,00,000",
-        startDate = "01-01-2026",
-        empId = "888888",
-        status = "Accepted"
+        empName = "Levi Ackerman",
+        department = "Security",
+        designation = "TA",
+        netAmount = "300000.00",
+        startDate = "01-04-2026",
+        empId = "3",
+        status = "Processed",
+        IFSC = "SCBK0000003",
+        BankNumber = "1234567"
     ),
+
     PaySlipClass(
-        empName = "Minato Namikaze",
-        department = "Applied Physics",
-        designation = "Hokage Professor",
-        netAmount = "25,00,000",
-        startDate = "25-01-2025",
-        empId = "000004",
-        status = "Accepted"
+        empName = "Armin Arlert",
+        department = "Library & Information",
+        designation = "AsstProf",
+        netAmount = "250000.00",
+        startDate = "01-04-2026",
+        empId = "4",
+        status = "Pending",
+        IFSC = "SCBK0000004",
+        BankNumber = "1234567"
     )
 )
 
@@ -134,7 +93,7 @@ fun PaySlips(onBack: () -> Unit) {
     val filter = remember { mutableStateListOf<String>() }
     val slipsFiter = slips.filter { payslip ->
         val matchesSearch = payslip.empName.contains(searchtext, ignoreCase = true) ||
-               payslip.empId.contains(searchtext) || searchtext == ""
+                payslip.empId.contains(searchtext) || searchtext == ""
         val matchesFilter = filter.isEmpty() || filter.contains(payslip.status)
         matchesSearch && matchesFilter
     }.sortedBy { payslip ->
@@ -155,7 +114,7 @@ fun PaySlips(onBack: () -> Unit) {
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { onBack()}
+                    .clickable { onBack() }
             )
             Text(
                 "PaySlips",
@@ -262,10 +221,13 @@ fun PaySlips(onBack: () -> Unit) {
             items(items = slipsFiter) { payslip ->
                 PayslipCard(data = payslip, onStatusChange = { newStatus ->
                     // Find the index and update the list to trigger a redraw
-                    val index = slips.indexOf(payslip)
+                    val index = paySlipList.indexOf(payslip)
                     if (index != -1) {
-                        slips[index] = payslip.copy(status = newStatus)
+                        paySlipList[index] = payslip.copy(status = newStatus)
+                        val slipindex = slips.indexOf(payslip)
+                        slips[slipindex] = payslip.copy(status = newStatus)
                     }
+
                 })
             }
         }

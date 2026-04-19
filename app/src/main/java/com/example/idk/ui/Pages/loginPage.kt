@@ -129,7 +129,7 @@ fun LoginBox(
             contentDescription = "Login_button",
             modifier = Modifier
                 .size(width = 221.dp, height = 65.dp)
-                .clickable {
+                .clickable(enabled = !username.isEmpty() && password.length>=6) {
                     onLoginClick(username, password)
                     username = ""
                     password = ""

@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.idk.ui.components.*
 import androidx.navigation.navArgument
 import androidx.navigation.NavType
+
 sealed class Screen(val route: String) {
     object Login : Screen("login")
     object Dashboard : Screen("dashboard")
@@ -21,14 +22,18 @@ sealed class Screen(val route: String) {
     object Leaves : Screen("leaves")
     object PaySlips : Screen("payslips")
 
-    object StudentDetails : Screen("student_details/{roll}"){
+    object StudentDetails : Screen("student_details/{roll}") {
         fun createRoute(code: String) = "student_details/$code"
     }
-    object EmployeeDetails : Screen("employee_details")
+
+    object EmployeeDetails : Screen("employee_details/{id}") {
+        fun createRoute(id: String) = "employee_details/$id"
+    }
 
     object CourseDetails : Screen("course_details/{courseCode}") {
         fun createRoute(code: String) = "course_details/$code"
     }
+
     object DetailedNotification : Screen("detailed_notification/{notifIndex}") {
         fun createRoute(index: Int) = "detailed_notification/$index"
     }
@@ -65,7 +70,7 @@ fun AppNavigation() {
                     }
                 },
                 onCoursesClick = { navController.navigate(Screen.Courses.route) },
-                onHrClick = { navController.navigate(Screen.Employee.route) },
+                onHrClick = { navController.navigate(Screen.HRDashboard.route) },
                 onStudentManagementClick = { navController.navigate(Screen.Students.route) },
                 onSendAlertsClick = { navController.navigate(Screen.NewAlert.route) }
             )
@@ -74,7 +79,7 @@ fun AppNavigation() {
         composable(Screen.Students.route) {
             Students(
                 onBack = { navController.popBackStack() },
-                onStudentSelect = {roll ->
+                onStudentSelect = { roll ->
                     navController.navigate(Screen.StudentDetails.createRoute(roll))
                 }
             )
@@ -88,26 +93,49 @@ fun AppNavigation() {
             val SelectedUser = globalStudents.find { it.rollNumber == roll }
 
             if (SelectedUser != null) {
-                StudentDetails(data = SelectedUser , onBack = { navController.popBackStack() } , onCourseClick = { code ->
-                    navController.navigate(Screen.CourseDetails.createRoute(code))
-                }  )
+                StudentDetails(
+                    data = SelectedUser,
+                    onBack = { navController.popBackStack() },
+                    onCourseClick = { code ->
+                        navController.navigate(Screen.CourseDetails.createRoute(code))
+                    })
             }
         }
 
 
         composable(Screen.Employee.route) {
             Employee(
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onEmployeeClick = { id ->
+                    navController.navigate(Screen.EmployeeDetails.createRoute(id))
+                }
             )
         }
+        composable(
+            route = Screen.EmployeeDetails.route,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id")
 
+            val selectedEmp = globalEmployees.find { it.empId == id }
+
+            if (selectedEmp != null) {
+                EmployeeDetails(
+                    data = selectedEmp,
+                    onCourseClick = { code ->
+                        navController.navigate(Screen.CourseDetails.createRoute(code))
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
         composable(Screen.Courses.route) {
             Courses(
                 onBack = { navController.popBackStack() },
                 onCourseClick = { code ->
                     navController.navigate(Screen.CourseDetails.createRoute(code))
                 },
-                addCourseClick = {navController.navigate(Screen.AddCourse.route)}
+                addCourseClick = { navController.navigate(Screen.AddCourse.route) }
             )
         }
         composable(
@@ -145,10 +173,19 @@ fun AppNavigation() {
                 onBack = { navController.popBackStack() }
             )
         }
+        composable(Screen.HRDashboard.route) {
+            HRDashboard(
+                onBack = { navController.popBackStack() },
+                onAddEmployeeClick = { navController.navigate(Screen.NewEmployeeForm.route) },
+                onPayrollClick = { navController.navigate(Screen.NewPayroll.route) },
+                onEmployeeListClick = { navController.navigate(Screen.Employee.route) },
+                onPaySlipsClick = { navController.navigate(Screen.PaySlips.route) },
+                onLeavesClick = { navController.navigate(Screen.Leaves.route) }
+            )
+        }
         composable(Screen.Leaves.route) { Leaves(onBack = { navController.popBackStack() }) }
         composable(Screen.PaySlips.route) { PaySlips(onBack = { navController.popBackStack() }) }
 
-        composable(Screen.EmployeeDetails.route) { EmployeeDetails(onBack = { navController.popBackStack() }) }
 
         composable(Screen.NewEmployeeForm.route) { NewEmployeeForm(onBack = { navController.popBackStack() }) }
         composable(Screen.NewPayroll.route) { NewPayroll(onBack = { navController.popBackStack() }) }
