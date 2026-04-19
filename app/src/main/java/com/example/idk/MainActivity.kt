@@ -24,6 +24,7 @@ import com.example.idk.ui.components.Leaves
 import com.example.idk.ui.components.NewEmployeeForm
 import com.example.idk.ui.components.NewPayroll
 import com.example.idk.ui.components.PaySlips
+import com.example.idk.ui.components.StudentDetails
 import com.example.idk.ui.components.Students
 import com.example.idk.ui.theme.Pink40
 
@@ -57,7 +58,8 @@ class MainActivity : ComponentActivity() {
 //                    PaySlips()
 //                    Leaves()
 //                    Employee()
-                    EmployeeDetails()
+//                    EmployeeDetails()
+                    StudentDetails()
                 }
             }
         }

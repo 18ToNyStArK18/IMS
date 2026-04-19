@@ -92,11 +92,11 @@ fun EmployeeDetails() {
         )
         Spacer(modifier = Modifier.height(17.dp))
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2), // This forces the 2-column n*2 grid!
+            columns = GridCells.Fixed(2),
             modifier = Modifier
                 .fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(0.dp), // Spacing between rows
-            horizontalArrangement = Arrangement.spacedBy(0.dp), // Spacing between rows
+            verticalArrangement = Arrangement.spacedBy(0.dp),
+            horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             items(drVedaVyas.currentCourses) { data ->
                 CourseCard(data)
