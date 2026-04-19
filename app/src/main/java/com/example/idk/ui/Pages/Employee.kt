@@ -47,7 +47,7 @@ val employeeList = listOf(
     EmployeeClass("Reiner Braun", "MA-101", "AsstProf", "Inactive")
 )
 @Composable
-fun Employee(){
+fun Employee(onBack: () -> Unit){
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val employees = remember { employeeList.toMutableStateList() }
@@ -76,7 +76,7 @@ fun Employee(){
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable {onBack() }
             )
             Text(
                 "Employees",

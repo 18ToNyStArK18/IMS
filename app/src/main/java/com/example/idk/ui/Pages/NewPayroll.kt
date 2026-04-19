@@ -22,7 +22,7 @@ import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
 
 @Composable
-fun NewPayroll(){
+fun NewPayroll(onBack: () -> Unit){
     var Id by remember { mutableStateOf(value = "") }
     var BasicPay by remember { mutableStateOf(value = "") }
     var HRA by remember { mutableStateOf(value = "") }
@@ -47,7 +47,7 @@ fun NewPayroll(){
                     .padding(start = 30.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "New PayRoll",

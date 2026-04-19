@@ -156,7 +156,7 @@ var studentslist = listOf(
 )
 
 @Composable
-fun Students() {
+fun Students(onBack: () -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val batch = remember { mutableStateListOf<String>() }
@@ -187,7 +187,7 @@ fun Students() {
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "Students",

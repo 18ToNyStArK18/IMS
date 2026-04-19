@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,7 +32,7 @@ data class EmployeeDetailsClass(
     val department: String,
     val papersPublished: String,
     val leavesLeft: String,
-    val currentCourses: List<CourseDataForCard>
+    val currentCourses: List<CourseData>
 )
 
 val drVedaVyas = EmployeeDetailsClass(
@@ -45,16 +46,13 @@ val drVedaVyas = EmployeeDetailsClass(
     papersPublished = "35",
     leavesLeft = "17",
     currentCourses = listOf(
-        coursesList[0],
-        coursesList[2],
-        coursesList[4],
-        coursesList[6],
-        coursesList[8]
+        allCourses[0],
+        allCourses[1]
     )
 )
 
 @Composable
-fun EmployeeDetails() {
+fun EmployeeDetails(onBack: () -> Unit) {
 
     Column() {
         Box(
@@ -71,7 +69,7 @@ fun EmployeeDetails() {
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "Employee Details",
@@ -98,8 +96,8 @@ fun EmployeeDetails() {
             verticalArrangement = Arrangement.spacedBy(0.dp),
             horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            items(drVedaVyas.currentCourses) { data ->
-                CourseCard(data)
+            itemsIndexed(drVedaVyas.currentCourses) { index , data ->
+                CourseCard(data, onClick = {})
             }
         }
     }

@@ -22,7 +22,7 @@ import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
 
 @Composable
-fun NewEmployeeForm(){
+fun NewEmployeeForm(onBack: () -> Unit){
     var FirstName by remember { mutableStateOf(value = "") }
     var LastName by remember { mutableStateOf(value = "") }
     var ContactEmail by remember { mutableStateOf(value = "") }
@@ -46,7 +46,7 @@ fun NewEmployeeForm(){
                     .padding(start = 30.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable {onBack() }
             )
             Text(
                 "New Employee",

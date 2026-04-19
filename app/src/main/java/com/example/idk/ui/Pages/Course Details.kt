@@ -19,42 +19,10 @@ import com.example.idk.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 
-data class LogisticRow(
-    var field1: String = "",
-    var field2: String = ""
-)
 
-data class CourseDetails(
-    val title: String,
-    val instructors: List<String>,
-    val courseCode: String,
-    val scheduleCode: String,
-    val description: String,
-    val logistics: MutableList<LogisticRow>
-)
-var computerGraphicsCourse = CourseDetails(
-    title = "Computer Graphics",
-    instructors = listOf(
-        "Raghavendra GS",
-        "Veda Vyas",
-        "Ayush Daga",
-        "Spooder Man"
-    ),
-    courseCode = "CS7.302",
-    scheduleCode = "05-03-02",
-    description = "Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam urna tempor pulvinar vivamus fringilla lacus nec metus bibendum egestas iaculis massa nisl malesuada lacinia integer nunc posuere ut hendrerit semper vel class aptent taciti sociosqu ad litora torquent per conubia nostra inceptos himenaeos orci varius natoque penatibus et magnis dis parturient montes nascetur ridiculus mus donec rhoncus eros lobortis nulla molestie mattis scelerisque maximus eget fermentum odio phasellus non purus est efficitur laoreet mauris pharetra vestibulum fusce dictum risus.",
-    logistics = mutableListOf(
-        LogisticRow(field1 = "Quiz 1", field2 = "10%"),
-        LogisticRow(field1 = "Quiz 2", field2 = "20%"),
-        LogisticRow(field1 = "Midsem", field2 = "30%"),
-        LogisticRow(field1 = "Endsem", field2 = "40%")
-    )
-)
 @Composable
-fun CourseDetiledPage(){
-    val logisticsList = remember {
-        computerGraphicsCourse.logistics.toMutableStateList()
-    }
+fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
+    val logisticsList = remember { course.logistics.toMutableStateList() }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
     {
         Box(
@@ -71,10 +39,10 @@ fun CourseDetiledPage(){
                     .padding(start = 30.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
-                computerGraphicsCourse.title,
+                course.title,
                 modifier = Modifier.align(Alignment.Center),
                 fontSize = 25.sp
             )
@@ -95,7 +63,7 @@ fun CourseDetiledPage(){
                             .width(244.dp)
                             .padding(end = 8.dp, start = 14.dp, bottom = 6.dp)
                     ) {
-                        items(computerGraphicsCourse.instructors) { instructor ->
+                        items(course.instructors) { instructor ->
                             Text(
                                 text = "• $instructor",
                                 fontSize = 14.sp,
@@ -113,8 +81,8 @@ fun CourseDetiledPage(){
                     contentDescription = null
                 )
                 Column {
-                    Text(computerGraphicsCourse.courseCode, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp,modifier = Modifier.padding(start = 25.dp,top = 35.dp))
-                    Text(text = computerGraphicsCourse.scheduleCode, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, modifier = Modifier.padding(start = 17.dp,top = 2.dp ))
+                    Text(course.courseCode, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp,modifier = Modifier.padding(start = 25.dp,top = 35.dp))
+                    Text(text = course.scheduleCode, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, modifier = Modifier.padding(start = 17.dp,top = 2.dp ))
                 }
             }
 
@@ -123,7 +91,7 @@ fun CourseDetiledPage(){
 
         Text("Course Description:", fontSize =16.sp, fontWeight = FontWeight.SemiBold ,modifier = Modifier.padding(start = 30.dp))
         Spacer(Modifier.height(5.dp))
-        Text(computerGraphicsCourse.description, fontSize = 13.sp,modifier = Modifier.padding(start = 30.dp), lineHeight = 16.sp)
+        Text(course.description, fontSize = 13.sp,modifier = Modifier.padding(start = 30.dp), lineHeight = 16.sp)
 
         Spacer(Modifier.height(19.dp))
 
@@ -193,8 +161,8 @@ fun CourseDetiledPage(){
             painter = painterResource(id = R.drawable.savechanges),
             contentDescription = null,
             modifier = Modifier.padding(bottom = 38.dp,start= 30.dp ).clickable {
-                computerGraphicsCourse.logistics.clear()
-                computerGraphicsCourse.logistics.addAll(logisticsList)
+                course.logistics.clear()
+                course.logistics.addAll(logisticsList)
             }
         )
     }

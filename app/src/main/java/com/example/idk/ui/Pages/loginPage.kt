@@ -135,16 +135,6 @@ fun LoginBox(
                     password = ""
                 }
         )
-        Spacer(modifier = Modifier.height(35.dp))
-        //signup
-        Image(
-            painter = painterResource(id = R.drawable.signup),
-            contentDescription = "Login_button",
-            modifier = Modifier
-                .size(width = 274.dp, height = 26.dp)
-                .clickable {
-                    onLoginClick(username, password)
-                }
-        )
+
     }
 }

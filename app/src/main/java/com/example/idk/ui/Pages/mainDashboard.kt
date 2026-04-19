@@ -20,7 +20,15 @@ import androidx.compose.ui.unit.dp
 import com.example.idk.R
 import androidx.compose.ui.unit.sp
 @Composable
-fun Dashboard(){
+fun Dashboard(
+    onNotificationClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    onLogoutClick: () -> Unit,
+    onCoursesClick: () -> Unit,
+    onHrClick: () -> Unit,
+    onStudentManagementClick: () -> Unit,
+    onSendAlertsClick: () -> Unit
+){
 
     var unread by remember {mutableStateOf(value = true)}
     var searchtext by remember { mutableStateOf(value = "") }
@@ -39,7 +47,7 @@ fun Dashboard(){
                     contentDescription = "Bell_Icon",
                     modifier = Modifier
                         .size(34.dp, 34.dp)
-                        .clickable {}
+                        .clickable {onNotificationClick()}
                 )
             }
             else{
@@ -48,7 +56,7 @@ fun Dashboard(){
                     contentDescription = "Bell_Icon",
                     modifier = Modifier
                         .size(34.dp, 34.dp)
-                        .clickable {}
+                        .clickable {onNotificationClick()}
                 )
             }
             Spacer(modifier = Modifier.width(15.dp))
@@ -58,7 +66,7 @@ fun Dashboard(){
                 contentDescription = "settings",
                 modifier = Modifier
                     .size(34.dp, 34.dp)
-                    .clickable {}
+                    .clickable {onSettingsClick()}
             )
 
 
@@ -66,7 +74,7 @@ fun Dashboard(){
             Image(
                 painter = painterResource(id = R.drawable.logout),
                 contentDescription =    "logout",
-                modifier = Modifier.clickable{}
+                modifier = Modifier.clickable{onLogoutClick()}
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -108,27 +116,27 @@ fun Dashboard(){
         Image(
             painter = painterResource(id = R.drawable.courses),
             contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{}
+            modifier = Modifier.fillMaxWidth().clickable{onCoursesClick()}
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.hr),
             contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{}
+            modifier = Modifier.fillMaxWidth().clickable{onHrClick()}
 
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.studentmanagement),
             contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{}
+            modifier = Modifier.fillMaxWidth().clickable{onStudentManagementClick()}
 
         )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.sendalerts),
             contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{}
+            modifier = Modifier.fillMaxWidth().clickable{onSendAlertsClick()}
         )
     }
 }

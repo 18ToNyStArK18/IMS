@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,9 +23,14 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 
 data class NotificationData(val title: String, val message: String)
-
+val globalNotifications = List(10) { index ->
+    NotificationData(
+        title = "Notification ${index + 1} about classes being canceled",
+        message = "Lorem ipsum... (your long text)"
+    )
+}
 @Composable
-fun Notification() {
+fun Notification(onBack: () -> Unit , onNotificationClick: (Int)->Unit) {
     // 2. Generate 10 dummy notifications
     val dummyNotifications = List(10) { index ->
         NotificationData(
@@ -45,7 +51,7 @@ fun Notification() {
                 modifier = Modifier
                     .padding(start = 30.dp, top = 48.dp)
                     .size(45.dp)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Spacer(modifier = Modifier.width(76.dp))
             Image(
@@ -64,19 +70,19 @@ fun Notification() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
-            items(dummyNotifications) { notification ->
-                NotificationCard(data = notification)
+            itemsIndexed(globalNotifications) {index, notification ->
+                NotificationCard(data = notification, onClick = {onNotificationClick(index)})
             }
         }
     }
 }
 // 3. The reusable Card Composable
 @Composable
-fun NotificationCard(data: NotificationData) {
+fun NotificationCard(data: NotificationData , onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 10.dp).clickable{}
+            .padding(horizontal = 24.dp, vertical = 10.dp).clickable{onClick()}
     ) {
         Image(
             painter = painterResource(id = R.drawable.notificationbox),

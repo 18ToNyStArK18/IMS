@@ -34,7 +34,7 @@ data class StudentDetailsClass(
     val parentName: String,
     val parentContactNo: String,
     val homeAddress: String,
-    val currentCourses: List<CourseDataForCard> // Reusing your existing Course class
+    val currentCourses: List<CourseData> // Reusing your existing Course class
 )
 val luffyProfile = StudentDetailsClass(
     name = "Bysani Veda Vyas",
@@ -49,13 +49,12 @@ val luffyProfile = StudentDetailsClass(
     parentContactNo = "9123456789",
     homeAddress = "IIIT Hyderabad, Gachibowli, Telangana, 500032",
     currentCourses = listOf(
-        coursesList[1],
-        coursesList[3],
-        coursesList[4],
+        allCourses[0],
+        allCourses[1]
     )
 )
 @Composable
-fun StudentDetails() {
+fun StudentDetails(onBack: () -> Unit) {
 
     Column() {
         Box(
@@ -72,7 +71,7 @@ fun StudentDetails() {
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "Student Details",
@@ -105,7 +104,7 @@ fun StudentDetails() {
             horizontalArrangement = Arrangement.spacedBy(0.dp), 
         ) {
             items(drVedaVyas.currentCourses) { data ->
-                CourseCard(data)
+                CourseCard(data, onClick = {})
             }
         }
     }

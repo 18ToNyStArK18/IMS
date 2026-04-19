@@ -3,14 +3,11 @@ package com.example.idk.ui.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -21,14 +18,17 @@ import androidx.compose.foundation.verticalScroll
 
 
 @Composable
-fun AddCourse() {
+fun AddCourse(onBack: () -> Unit) {
     val logisticsList = remember {
-        computerGraphicsCourse.logistics.toMutableStateList()
+        mutableStateListOf<LogisticRow>()
     }
-    var title by remember { mutableStateOf(value = "") }
-    var code by remember { mutableStateOf(value = "") }
-    var des by remember { mutableStateOf(value = "") }
-    var takenby by remember { mutableStateOf(value = "") }
+
+    var title by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    var des by remember { mutableStateOf("") }
+    var takenByRaw by remember { mutableStateOf("") } // Comma separated
+    var metricsRaw by remember { mutableStateOf("") } // Format: Lec - Lab - Credits
+    var type by remember { mutableStateOf("") }
 
     Column(modifier = Modifier
         .fillMaxWidth()
@@ -48,7 +48,7 @@ fun AddCourse() {
                     .padding(start = 30.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable {onBack() }
             )
             Text(
                 "Add Course",
@@ -73,12 +73,40 @@ fun AddCourse() {
         }
         Box(modifier = Modifier.padding(start = 30.dp)) {
             Image(
+                painter = painterResource(id = R.drawable.coursecode),
+                contentDescription = null
+            )
+            BasicTextField(
+                value = code,
+                onValueChange = { code = it },
+                modifier = Modifier
+                    .width(390.dp)
+                    .padding(horizontal = 25.dp, vertical = 40.dp),
+                singleLine = true
+            )
+        }
+        Box(modifier = Modifier.padding(start = 30.dp)) {
+            Image(
+                painter = painterResource(id = R.drawable.coursetype),
+                contentDescription = null
+            )
+            BasicTextField(
+                value = type,
+                onValueChange = { type = it },
+                modifier = Modifier
+                    .width(390.dp)
+                    .padding(horizontal = 25.dp, vertical = 40.dp),
+                singleLine = true
+            )
+        }
+        Box(modifier = Modifier.padding(start = 30.dp)) {
+            Image(
                 painter = painterResource(id = R.drawable.takenbycommaseperaed),
                 contentDescription = null
             )
             BasicTextField(
-                value = takenby,
-                onValueChange = { takenby = it },
+                value = takenByRaw,
+                onValueChange = { takenByRaw = it },
                 modifier = Modifier
                     .width(390.dp)
                     .padding(horizontal = 25.dp, vertical = 40.dp),
@@ -101,12 +129,12 @@ fun AddCourse() {
         }
         Box(modifier = Modifier.padding(start = 30.dp)) {
             Image(
-                painter = painterResource(id = R.drawable.coursecde),
+                painter = painterResource(id = R.drawable.coursemetric),
                 contentDescription = null
             )
             BasicTextField(
-                value =code,
-                onValueChange = { code = it },
+                value =metricsRaw,
+                onValueChange = { metricsRaw = it },
                 modifier = Modifier
                     .width(390.dp)
                     .padding(horizontal = 25.dp, vertical = 40.dp),
@@ -188,8 +216,26 @@ fun AddCourse() {
             modifier = Modifier
                 .padding(bottom = 38.dp, start = 110.dp)
                 .clickable {
-                    computerGraphicsCourse.logistics.clear()
-                    computerGraphicsCourse.logistics.addAll(logisticsList)
+                    val instructorsList = takenByRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                    val metricParts = metricsRaw.split("-").map { it.trim() }
+                    val lech = metricParts.getOrNull(0)?.toIntOrNull()?.toString() ?: "0"
+                    val lab = metricParts.getOrNull(1)?.toIntOrNull()?.toString() ?: "0"
+                    val creds = metricParts.getOrNull(2)?.toIntOrNull()?.toString() ?: "0"
+
+                    val newCourse = CourseData(
+                        title = title,
+                        instructors = instructorsList,
+                        credits = creds,
+                        courseCode = code,
+                        lechHours = lech,
+                        labHours = lab,
+                        type = type,
+                        scheduleCode = metricsRaw,
+                        description = des,
+                        logistics = logisticsList.toMutableList()
+                    )
+                    allCourses.add(newCourse)
+                    onBack()
                 }
         )
     }

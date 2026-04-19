@@ -24,7 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 
 @Composable
-fun DetailedNotification() {
+fun DetailedNotification(onBack: () -> Unit,notification: NotificationData,) {
 
     val dummyNotification =
         NotificationData(
@@ -45,7 +45,7 @@ fun DetailedNotification() {
                 modifier = Modifier
                     .padding(start = 30.dp, top = 48.dp)
                     .size(45.dp)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Spacer(modifier = Modifier.width(50.dp))
             Image(
@@ -66,7 +66,7 @@ fun DetailedNotification() {
                 .verticalScroll(rememberScrollState())
         ) {
             Text(
-                text = dummyNotification.title,
+                text = notification.title,
                 fontWeight = FontWeight.Bold,
                 fontSize = 19.sp,
                 color = Color.Black
@@ -75,7 +75,7 @@ fun DetailedNotification() {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = dummyNotification.message,
+                text = notification.message,
                 fontSize = 18.sp,
                 color = Color.Black,
                 lineHeight = 24.sp,

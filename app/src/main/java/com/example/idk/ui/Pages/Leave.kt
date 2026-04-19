@@ -139,7 +139,7 @@ val LeaveList = listOf(
 )
 
 @Composable
-fun Leaves() {
+fun Leaves(onBack: () -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val slips = remember { LeaveList.toMutableStateList() }
@@ -167,7 +167,7 @@ fun Leaves() {
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "Leaves",

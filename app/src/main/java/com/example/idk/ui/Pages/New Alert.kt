@@ -13,7 +13,7 @@ import com.example.idk.R
 import androidx.compose.foundation.text.BasicTextField
 
 @Composable
-fun NewAlert() {
+fun NewAlert(onBack: () -> Unit) {
 
     var title by remember{mutableStateOf(value = "")}
     var content by remember { mutableStateOf("") }
@@ -28,7 +28,7 @@ fun NewAlert() {
                 modifier = Modifier
                     .padding(start = 30.dp, top = 48.dp)
                     .size(45.dp)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Spacer(modifier = Modifier.width(102.dp))
             Image(

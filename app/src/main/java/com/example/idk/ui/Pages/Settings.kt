@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
 @Composable
-fun Settings(){
+fun Settings(onBack: () -> Unit){
     //need to add multiple languages
     //need to add multiple list
     var name by remember{ mutableStateOf(value="Vedavyas") }
@@ -43,7 +43,7 @@ fun Settings(){
                 modifier = Modifier
                     .padding(start = 30.dp, top = 48.dp)
                     .size(45.dp)
-                    .clickable { }
+                    .clickable {onBack() }
             )
             Spacer(modifier = Modifier.width(84.dp))
             Image(

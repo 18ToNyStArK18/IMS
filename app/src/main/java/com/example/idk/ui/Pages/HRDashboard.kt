@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 
 @Composable
-fun HRDashboard() {
+fun HRDashboard(onBack: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(30.dp)) {
         Box(
             modifier = Modifier
@@ -42,7 +42,7 @@ fun HRDashboard() {
                     .padding(start = 30.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable { }
+                    .clickable { onBack()}
             )
             Text(
                 "HR Dashboard",

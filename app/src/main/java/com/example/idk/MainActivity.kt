@@ -29,6 +29,7 @@ import com.example.idk.ui.components.NewPayroll
 import com.example.idk.ui.components.PaySlips
 import com.example.idk.ui.components.StudentDetails
 import com.example.idk.ui.components.Students
+import com.example.idk.ui.AppNavigation
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
@@ -67,7 +68,8 @@ class MainActivity : ComponentActivity() {
 //                    AuthPopup (onDismiss = {
 //                    } )
 //                    AddCourse()
-                    HRDashboard()
+//                    HRDashboard()
+                    AppNavigation()
                 }
             }
         }
