@@ -23,150 +23,114 @@ import com.example.idk.R
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.verticalScroll
 
-data class StudentsDetails(
-    var name: String,
-    var rollNumber: String,
-    var branch: String,
-    var batchYear: String,
-    var batchType: String,
-    var category: String,
-)
-
-var studentslist = listOf(
-    StudentsDetails(
+val globalStudents = listOf(
+    StudentDetailsClass(
         name = "Monkey D. Luffy",
-        rollNumber = "2024100001",
-        branch = "CSE", 
+        branch = "CSE",
+        department = "Computer Science",
+        category = "DASA",
+        cgpa = "5.60",
+        gradYear = "2028",
+        bloodGroup = "F",
+        contactNo = "5656565656",
+        mailId = "luffy.m@students.iiit.ac.in",
+        parentName = "Monkey D. Dragon",
+        parentContactNo = "0000000000",
+        homeAddress = "Foosha Village, East Blue",
+        currentCourses = listOf(allCourses[0], allCourses[1]),
         batchType = "UG",
-        batchYear = "2K24",
-        category = "JEE"
+        rollNumber = "2024101565",
+        batchYear = "2K24"
     ),
-    StudentsDetails(
+
+    StudentDetailsClass(
         name = "Roronoa Zoro",
-        rollNumber = "2024100002",
-        branch = "ECE",
+        branch = "CSE",
+        department = "Computer Science",
+        category = "JEE",
+        cgpa = "7.20",
+        gradYear = "2028",
+        bloodGroup = "XF",
+        contactNo = "1111111111",
+        mailId = "zoro.r@students.iiit.ac.in",
+        parentName = "Shimotsuki Kozaburo",
+        parentContactNo = "1122334455",
+        homeAddress = "Shimotsuki Village, East Blue",
+        currentCourses = listOf(allCourses[0], allCourses[1]),
         batchType = "UG",
-        batchYear = "2K24",
-        category = "Spec"
+        rollNumber = "2024101001",
+        batchYear = "2K24"
     ),
-    StudentsDetails(
+
+    StudentDetailsClass(
         name = "Nami",
-        rollNumber = "2024100003",
-        branch = "CND",
-        batchType = "UG",
-        batchYear = "2K24",
-        category = "DASA"
-    ),
-    StudentsDetails(
-        name = "Usopp",
-        rollNumber = "2024100004",
-        branch = "CGD",
-        batchType = "UG",
-        batchYear = "2K24",
-        category = "UGEE"
-    ),
-    StudentsDetails(
-        name = "Vinsmoke Sanji",
-        rollNumber = "2024100005",
-        branch = "CHD",
-        batchType = "UG",
-        batchYear = "2K24",
-        category = "Boards"
-    ),
-    StudentsDetails(
-        name = "Tony Tony Chopper",
-        rollNumber = "2024100006",
-        branch = "LCD",
-        batchType = "UG",
-        batchYear = "2K24",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Nico Robin",
-        rollNumber = "2021101099",
-        branch = "CLD",
-        batchType = "PG",
-        batchYear = "2K21",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Franky",
-        rollNumber = "2022100008",
-        branch = "LED",
-        batchType = "UG",
-        batchYear = "2K22",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Brook",
-        rollNumber = "1970100009",
-        branch = "CHD",
-        batchType = "Alumni",
-        batchYear = "",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Jinbe",
-        rollNumber = "2023100010",
-        branch = "CND",
-        batchType = "UG",
-        batchYear = "2K23",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Trafalgar D. Water Law",
-        rollNumber = "2022101011",
-        branch = "LCD",
-        batchType = "PG",
-        batchYear = "2K22",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Boa Hancock",
-        rollNumber = "2023101012",
-        branch = "CSE",
-        batchType = "UG",
-        batchYear = "2K23",
-        category = "JEE"
-    ),
-    StudentsDetails(
-        name = "Portgas D. Ace",
-        rollNumber = "2021101013",
         branch = "ECE",
+        department = "Electronics",
+        category = "UGEE",
+        cgpa = "9.95",
+        gradYear = "2028",
+        bloodGroup = "X",
+        contactNo = "8888888888",
+        mailId = "nami.m@students.iiit.ac.in",
+        parentName = "Bell-mere",
+        parentContactNo = "9988776655",
+        homeAddress = "Cocoyasi Village, East Blue",
+        currentCourses = listOf(allCourses[0], allCourses[1]),
         batchType = "UG",
-        batchYear = "2K21",
-        category = "JEE"
+        rollNumber = "2024101002",
+        batchYear = "2K24"
     ),
-    StudentsDetails(
-        name = "Sabo",
-        rollNumber = "2022101014",
-        branch = "CLD",
+
+    StudentDetailsClass(
+        name = "Vinsmoke Sanji",
+        branch = "ECE",
+        department = "Electronics",
+        category = "JEE",
+        cgpa = "8.80",
+        gradYear = "2028",
+        bloodGroup = "S (RH-)",
+        contactNo = "3333333333",
+        mailId = "sanji.v@students.iiit.ac.in",
+        parentName = "Vinsmoke Judge",
+        parentContactNo = "6666666666",
+        homeAddress = "Baratie, North Blue",
+        currentCourses = listOf(allCourses[0], allCourses[1]),
         batchType = "UG",
-        batchYear = "2K22",
-        category = "JEE"
+        rollNumber = "2024101003",
+        batchYear = "2K24"
     ),
-    StudentsDetails(
-        name = "Shanks",
-        rollNumber = "2020101015",
+
+    StudentDetailsClass(
+        name = "Nico Robin",
         branch = "CSE",
-        batchType = "PG",
-        batchYear = "2K20",
-        category = "JEE"
+        department = "Computer Science",
+        category = "SPEC",
+        cgpa = "10.00",
+        gradYear = "2028",
+        bloodGroup = "S",
+        contactNo = "7777777777",
+        mailId = "robin.n@students.iiit.ac.in",
+        parentName = "Nico Olvia",
+        parentContactNo = "0000000001",
+        homeAddress = "Ohara, West Blue",
+        currentCourses = listOf(allCourses[0], allCourses[1]),
+        batchType = "UG",
+        rollNumber = "2024101004",
+        batchYear = "2K24"
     )
 )
-
 @Composable
-fun Students(onBack: () -> Unit) {
+fun Students(onBack: () -> Unit , onStudentSelect:(String) -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val batch = remember { mutableStateListOf<String>() }
     val branch = remember { mutableStateListOf<String>() }
     val category = remember { mutableStateListOf<String>() }
 
-    val filteredStudents = studentslist.filter { student ->
+    val filteredStudents = globalStudents.filter { student ->
         val matchesSearch = student.name.contains(searchtext, ignoreCase = true) ||
                 student.rollNumber.contains(searchtext) || searchtext == ""
-        val matchesBranch = branch.isEmpty() || branch.contains(student.branch)
+        val matchesBranch = branch.isEmpty() || branch.contains(student.department)
         val matchesCategory = category.isEmpty() || category.contains(student.category)
         val combinedBatch = student.batchType + student.batchYear
         val matchesBatch = batch.isEmpty() || batch.contains(combinedBatch)
@@ -355,18 +319,18 @@ fun Students(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(items = filteredStudents) { student ->
-                StudentCard(data = student)
+                StudentCard(data = student, onClick = {onStudentSelect(student.rollNumber)})
             }
         }
     }
 }
 
 @Composable
-fun StudentCard(data: StudentsDetails) {
+fun StudentCard(data: StudentDetailsClass , onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .padding(start = 35.dp)
-            .clickable {}) {
+            .clickable {onClick()}) {
         Image(
             painterResource(id = R.drawable.studentcard),
             contentDescription = null

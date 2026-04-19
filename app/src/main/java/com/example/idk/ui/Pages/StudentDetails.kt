@@ -27,6 +27,7 @@ data class StudentDetailsClass(
     val department: String,
     val category: String, // e.g., "JEE", "DASA", "UGEE"
     val cgpa: String,
+    val rollNumber: String,
     val gradYear: String,
     val bloodGroup: String,
     val contactNo: String,
@@ -34,27 +35,14 @@ data class StudentDetailsClass(
     val parentName: String,
     val parentContactNo: String,
     val homeAddress: String,
-    val currentCourses: List<CourseData> // Reusing your existing Course class
+    val currentCourses: List<CourseData>,
+    val batchType: String,
+    val batchYear: String,
+    val branch: String,
 )
-val luffyProfile = StudentDetailsClass(
-    name = "Bysani Veda Vyas",
-    department = "Computer Science",
-    category = "JEE",
-    cgpa = "9.66", // From your academic records!
-    gradYear = "2028",
-    bloodGroup = "O+",
-    contactNo = "9876543210",
-    mailId = "vedavyas.bysani@students.iiit.ac.in",
-    parentName = "B. Chandra Sekhar",
-    parentContactNo = "9123456789",
-    homeAddress = "IIIT Hyderabad, Gachibowli, Telangana, 500032",
-    currentCourses = listOf(
-        allCourses[0],
-        allCourses[1]
-    )
-)
+
 @Composable
-fun StudentDetails(onBack: () -> Unit) {
+fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseClick: (String)-> Unit) {
 
     Column() {
         Box(
@@ -78,14 +66,10 @@ fun StudentDetails(onBack: () -> Unit) {
                 modifier = Modifier.align(Alignment.Center),
                 fontSize = 25.sp
             )
-            Image(
-                painter = painterResource(id = R.drawable.edit),
-                contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 20.dp ).clickable{}
-            )
+
         }
         Spacer(modifier = Modifier.height(27.dp))
-        StudentsCard()
+        StudentsCard(data)
         Spacer(modifier = Modifier.height(37.dp))
 
 
@@ -104,14 +88,14 @@ fun StudentDetails(onBack: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(0.dp), 
         ) {
             items(drVedaVyas.currentCourses) { data ->
-                CourseCard(data, onClick = {})
+                CourseCard(data, onClick = {onCourseClick(data.courseCode)})
             }
         }
     }
 }
 
 @Composable
-fun StudentsCard() {
+fun StudentsCard(data: StudentDetailsClass) {
     Box(modifier = Modifier.padding(start = 35.dp)) {
         Image(
             painter = painterResource(id = R.drawable.studentdetailscard),
@@ -119,7 +103,7 @@ fun StudentsCard() {
         )
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
             Text(
-                luffyProfile.name,
+                data.name,
                 modifier = Modifier
                     .padding(start = 14.dp, top = 14.dp)
                     .width(250.dp).horizontalScroll(rememberScrollState()),
@@ -130,14 +114,15 @@ fun StudentsCard() {
 
             )
             Text(
-                luffyProfile.department + " " + luffyProfile.category,
+                data.department + " " + data.category,
                 modifier = Modifier
                     .padding(start = 18.dp)
-                    .width(180.dp),
+                    .width(180.dp).horizontalScroll(rememberScrollState()),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color.Black.copy(alpha = 0.6f),
-                lineHeight = 14.sp
+                lineHeight = 14.sp,
+                maxLines = 1
             )
         }
 
@@ -148,7 +133,7 @@ fun StudentsCard() {
 
                 )
             Text(
-                text = luffyProfile.cgpa,
+                text = data.cgpa,
                 fontSize = 30.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White,
@@ -165,14 +150,14 @@ fun StudentsCard() {
                         painter = painterResource(id = R.drawable.yearofgrad),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.gradYear, textAlign = TextAlign.Center, modifier = Modifier.width(110.dp).padding(top = 22.dp))
+                    Text(data.gradYear, textAlign = TextAlign.Center, modifier = Modifier.width(110.dp).padding(top = 22.dp))
                 }
                 Box(modifier = Modifier.padding(start = 8.dp )){
                     Image(
                         painter = painterResource(id = R.drawable.bloodgroup),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.bloodGroup, textAlign = TextAlign.Center, modifier = Modifier.width(110.dp).padding(top = 22.dp))
+                    Text(data.bloodGroup, textAlign = TextAlign.Center, modifier = Modifier.width(110.dp).padding(top = 22.dp))
                 }
 
             }
@@ -182,14 +167,14 @@ fun StudentsCard() {
                         painter = painterResource(id = R.drawable.contactnumber),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.contactNo, textAlign = TextAlign.Center, fontSize = 14.sp,modifier = Modifier.width(110.dp).padding(top = 22.dp))
+                    Text(data.contactNo, textAlign = TextAlign.Center, fontSize = 14.sp,modifier = Modifier.width(110.dp).padding(top = 22.dp))
                 }
                 Box(modifier = Modifier.padding(start = 15.dp )){
                     Image(
                         painter = painterResource(id = R.drawable.mail),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.mailId, textAlign = TextAlign.Center, fontSize = 14.sp, modifier = Modifier.width(240.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
+                    Text(data.mailId, textAlign = TextAlign.Center, fontSize = 14.sp, modifier = Modifier.width(240.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
                 }
 
             }
@@ -199,14 +184,14 @@ fun StudentsCard() {
                         painter = painterResource(id = R.drawable.parentsname),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.parentName, fontSize = 14.sp, modifier = Modifier.width(200.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
+                    Text(data.parentName, fontSize = 14.sp, modifier = Modifier.width(200.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
                 }
                 Box(modifier = Modifier.padding(start = 15.dp )){
                     Image(
                         painter = painterResource(id = R.drawable.contactnumber),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.parentContactNo, textAlign = TextAlign.Center, fontSize = 14.sp, modifier = Modifier.width(110.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
+                    Text(data.parentContactNo, textAlign = TextAlign.Center, fontSize = 14.sp, modifier = Modifier.width(110.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).horizontalScroll(rememberScrollState()), maxLines = 1)
                 }
 
             }
@@ -216,7 +201,7 @@ fun StudentsCard() {
                         painter = painterResource(id = R.drawable.homeaddress),
                         contentDescription = null,
                     )
-                    Text(luffyProfile.homeAddress, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.width(350.dp).height(80.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).verticalScroll(rememberScrollState()))
+                    Text(data.homeAddress, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.width(350.dp).height(80.dp).padding(top = 22.dp, start = 5.dp,end = 5.dp).verticalScroll(rememberScrollState()))
                 }
 
             }

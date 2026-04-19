@@ -73,6 +73,16 @@ val allCourses = mutableListOf<CourseData>(
 @Composable
 fun Courses(onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick: () -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
+    val filteredCourses = remember(searchtext) {
+        if (searchtext.isEmpty()) {
+            allCourses
+        } else {
+            allCourses.filter { course ->
+                course.title.contains(searchtext, ignoreCase = true) ||
+                        course.courseCode.contains(searchtext, ignoreCase = true)
+            }
+        }
+    }
     Column() {
         Box(
             modifier = Modifier
@@ -126,7 +136,7 @@ fun Courses(onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick:
                 decorationBox = { innerTextField ->
                     if (searchtext.isEmpty()) {
                         Text(
-                            text = "Enter where do you what to navigate to...",
+                            text = "Enter Course Name or code",
                             color = Color.Gray,
                             fontSize = 13.sp,
                         )
@@ -152,7 +162,7 @@ fun Courses(onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick:
             verticalArrangement = Arrangement.spacedBy(0.dp),
             horizontalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            itemsIndexed(allCourses) { index,data ->
+            itemsIndexed(filteredCourses) { index,data ->
                 CourseCard(data,onClick = { onCourseClick(data.courseCode) })
             }
         }

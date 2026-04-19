@@ -21,7 +21,9 @@ sealed class Screen(val route: String) {
     object Leaves : Screen("leaves")
     object PaySlips : Screen("payslips")
 
-    object StudentDetails : Screen("student_details")
+    object StudentDetails : Screen("student_details/{roll}"){
+        fun createRoute(code: String) = "student_details/$code"
+    }
     object EmployeeDetails : Screen("employee_details")
 
     object CourseDetails : Screen("course_details/{courseCode}") {
@@ -72,9 +74,25 @@ fun AppNavigation() {
         composable(Screen.Students.route) {
             Students(
                 onBack = { navController.popBackStack() },
+                onStudentSelect = {roll ->
+                    navController.navigate(Screen.StudentDetails.createRoute(roll))
+                }
             )
         }
+        composable(
+            route = Screen.StudentDetails.route,
+            arguments = listOf(navArgument("roll") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val roll = backStackEntry.arguments?.getString("roll")
 
+            val SelectedUser = globalStudents.find { it.rollNumber == roll }
+
+            if (SelectedUser != null) {
+                StudentDetails(data = SelectedUser , onBack = { navController.popBackStack() } , onCourseClick = { code ->
+                    navController.navigate(Screen.CourseDetails.createRoute(code))
+                }  )
+            }
+        }
 
 
         composable(Screen.Employee.route) {
@@ -130,7 +148,6 @@ fun AppNavigation() {
         composable(Screen.Leaves.route) { Leaves(onBack = { navController.popBackStack() }) }
         composable(Screen.PaySlips.route) { PaySlips(onBack = { navController.popBackStack() }) }
 
-        composable(Screen.StudentDetails.route) { StudentDetails(onBack = { navController.popBackStack() }) }
         composable(Screen.EmployeeDetails.route) { EmployeeDetails(onBack = { navController.popBackStack() }) }
 
         composable(Screen.NewEmployeeForm.route) { NewEmployeeForm(onBack = { navController.popBackStack() }) }
