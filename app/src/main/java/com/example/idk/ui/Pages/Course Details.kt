@@ -32,7 +32,7 @@ data class CourseDetails(
     val description: String,
     val logistics: MutableList<LogisticRow>
 )
-val computerGraphicsCourse = CourseDetails(
+var computerGraphicsCourse = CourseDetails(
     title = "Computer Graphics",
     instructors = listOf(
         "Raghavendra GS",

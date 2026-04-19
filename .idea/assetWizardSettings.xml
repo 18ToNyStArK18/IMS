@@ -19,8 +19,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="studentdetailscard" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/StudentDetailsCard.svg" />
+                            <entry key="outputName" value="coursecde" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/coursecde.svg" />
                           </map>
                         </option>
                       </PersistentState>

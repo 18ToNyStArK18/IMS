@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.example.idk.ui.components.AddCourse
 import com.example.idk.ui.components.AuthPopup
 import com.example.idk.ui.components.LoginBox
 import com.example.idk.ui.components.Dashboard
@@ -62,8 +63,9 @@ class MainActivity : ComponentActivity() {
 //                    Employee()
 //                    EmployeeDetails()
 //                    StudentDetails()
-                    AuthPopup (onDismiss = {
-                    } )
+//                    AuthPopup (onDismiss = {
+//                    } )
+                    AddCourse()
                 }
             }
         }
