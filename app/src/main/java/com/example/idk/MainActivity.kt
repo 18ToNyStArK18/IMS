@@ -22,6 +22,7 @@ import com.example.idk.ui.components.CourseDetiledPage
 import com.example.idk.ui.components.Courses
 import com.example.idk.ui.components.Employee
 import com.example.idk.ui.components.EmployeeDetails
+import com.example.idk.ui.components.HRDashboard
 import com.example.idk.ui.components.Leaves
 import com.example.idk.ui.components.NewEmployeeForm
 import com.example.idk.ui.components.NewPayroll
@@ -65,7 +66,8 @@ class MainActivity : ComponentActivity() {
 //                    StudentDetails()
 //                    AuthPopup (onDismiss = {
 //                    } )
-                    AddCourse()
+//                    AddCourse()
+                    HRDashboard()
                 }
             }
         }
