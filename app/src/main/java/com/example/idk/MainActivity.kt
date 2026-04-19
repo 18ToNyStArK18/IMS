@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.example.idk.ui.components.AuthPopup
 import com.example.idk.ui.components.LoginBox
 import com.example.idk.ui.components.Dashboard
 import com.example.idk.ui.components.Notification
@@ -29,6 +30,7 @@ import com.example.idk.ui.components.Students
 import com.example.idk.ui.theme.Pink40
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -59,7 +61,9 @@ class MainActivity : ComponentActivity() {
 //                    Leaves()
 //                    Employee()
 //                    EmployeeDetails()
-                    StudentDetails()
+//                    StudentDetails()
+                    AuthPopup (onDismiss = {
+                    } )
                 }
             }
         }
