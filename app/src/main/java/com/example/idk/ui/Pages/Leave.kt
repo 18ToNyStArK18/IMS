@@ -98,6 +98,7 @@ fun Leaves(onBack: () -> Unit) {
 
     var showSuccessAlert by remember { mutableStateOf(false) }
     var msg by remember { mutableStateOf(value = "") }
+    var alertTitle by remember { mutableStateOf(value = "Success!!") }
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val slips = remember { LeaveList.toMutableStateList() }
@@ -231,31 +232,54 @@ fun Leaves(onBack: () -> Unit) {
         ) {
             items(items = slipsFiter) { Leave ->
                 LeaveCard(data = Leave, onStatusChange = { newStatus ->
-                    // Find the index and update the list to trigger a redraw
-                    val index = slips.indexOf(Leave)
-                    if (index != -1) {
-                        slips[index] = Leave.copy(status = newStatus)
-                        val globalIndex = LeaveList.indexOf(Leave)
-                        LeaveList[globalIndex] = Leave.copy(status = newStatus)
-                    }
                     if (newStatus == "Accepted") {
                         val empIndex = globalEmployees.indexOfFirst { it.empId == Leave.empId }
-
                         if (empIndex != -1) {
-                            globalEmployees[empIndex] = globalEmployees[empIndex].copy(status = "Inactive")
+                            val leavesLeftInt = globalEmployees[empIndex].leavesLeft.toIntOrNull() ?: 0
+                            
+                            val requestedDays = try {
+                                val formatter = java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy")
+                                val startDate = java.time.LocalDate.parse(Leave.startDate, formatter)
+                                val endDate = java.time.LocalDate.parse(Leave.endDate, formatter)
+                                val days = java.time.temporal.ChronoUnit.DAYS.between(startDate, endDate).toInt()
+                                if (days < 0) 0 else days + 1
+                            } catch (e: Exception) { 1 }
 
+                            if (leavesLeftInt >= requestedDays) {
+                                globalEmployees[empIndex] = globalEmployees[empIndex].copy(
+                                    status = "Inactive",
+                                    leavesLeft = (leavesLeftInt - requestedDays).toString()
+                                )
+                                val index = slips.indexOf(Leave)
+                                if (index != -1) {
+                                    slips[index] = Leave.copy(status = newStatus)
+                                    val globalIndex = LeaveList.indexOf(Leave)
+                                    LeaveList[globalIndex] = Leave.copy(status = newStatus)
+                                }
+                                showSuccessAlert = true
+                                msg = "Leave Accepted Successfully"
+                                alertTitle = "Success!!"
+                            } else {
+                                showSuccessAlert = true
+                                msg = "Insufficient leaves ($requestedDays requested, $leavesLeftInt left)"
+                                alertTitle = "Error"
+                            }
                         }
-                    }
-                    else {
+                    } else {
+                        val index = slips.indexOf(Leave)
+                        if (index != -1) {
+                            slips[index] = Leave.copy(status = newStatus)
+                            val globalIndex = LeaveList.indexOf(Leave)
+                            LeaveList[globalIndex] = Leave.copy(status = newStatus)
+                        }
                         val empIndex = globalEmployees.indexOfFirst { it.empId == Leave.empId }
-
                         if (empIndex != -1) {
                             globalEmployees[empIndex] = globalEmployees[empIndex].copy(status = "Active")
-
                         }
+                        showSuccessAlert = true
+                        msg = "Leave $newStatus Successfully"
+                        alertTitle = "Success!!"
                     }
-                    showSuccessAlert = true;
-                    msg = "Payslip ${newStatus} Successfully";
                 })
             }
         }
@@ -265,7 +289,7 @@ fun Leaves(onBack: () -> Unit) {
             onDismiss = {
                 showSuccessAlert = false
             },
-            title = "Success!!"
+            title = alertTitle
 
         )
     }
@@ -314,24 +338,26 @@ fun LeaveCard(data: LeaveClass, onStatusChange: (String) -> Unit) {
             fontSize = 16.sp,
             modifier = Modifier.padding(top = 19.dp, start = 213.dp)
         )
-        Row(
-            modifier = Modifier
-                .padding(top = 145.dp, end = 50.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        )
-        {
-            Image(
-                painter = painterResource(id = R.drawable.acceptbutton),
-                contentDescription = null,
-                modifier = Modifier.clickable { onStatusChange("Accepted") }
+        if (data.status == "Pending") {
+            Row(
+                modifier = Modifier
+                    .padding(top = 145.dp, end = 50.dp)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
             )
-            Image(
-                painter = painterResource(id = R.drawable.rejectbutton),
-                contentDescription = null,
-                modifier = Modifier.clickable { onStatusChange("Rejected") }
+            {
+                Image(
+                    painter = painterResource(id = R.drawable.acceptbutton),
+                    contentDescription = null,
+                    modifier = Modifier.clickable { onStatusChange("Accepted") }
+                )
+                Image(
+                    painter = painterResource(id = R.drawable.rejectbutton),
+                    contentDescription = null,
+                    modifier = Modifier.clickable { onStatusChange("Rejected") }
 
-            )
+                )
+            }
         }
         if (data.status == "Pending") {
             Image(
