@@ -31,6 +31,7 @@ import com.example.idk.R
 import com.example.idk.ui.Pages.IDKAlert
 import com.example.idk.ui.Pages.EmployeeDetailsClass
 import com.example.idk.ui.Pages.globalEmployees
+import com.example.idk.ui.Pages.paySlipList
 
 @Composable
 fun Employee(isAdminUser: Boolean = false, onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
@@ -187,7 +188,16 @@ fun Employee(isAdminUser: Boolean = false, onBack: () -> Unit, onEmployeeClick: 
                     if (index != -1) {
                         employees.removeAt(index)
                         val globalIndex = globalEmployees.indexOf(Leave)
-                        globalEmployees.removeAt(globalIndex)
+                        if (globalIndex != -1) {
+                            globalEmployees.removeAt(globalIndex)
+                        }
+                        
+                        // Auto-reject their payslip(s) but keep them in the log
+                        paySlipList.forEach { payslip ->
+                            if (payslip.empId == Leave.empId) {
+                                payslip.status = "Rejected"
+                            }
+                        }
                     }
                     showSuccessAlert = true
                 }, onClick = { onEmployeeClick(Leave.empId) })
