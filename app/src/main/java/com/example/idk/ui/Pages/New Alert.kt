@@ -17,6 +17,7 @@ import com.example.idk.ui.Pages.globalNotifications
 @Composable
 fun NewAlert(onBack: () -> Unit) {
     var showSuccessAlert by remember { mutableStateOf(false) }
+    var alertMessage by remember { mutableStateOf("") }
     var title by remember{mutableStateOf(value = "")}
     var content by remember { mutableStateOf("") }
     Column(){
@@ -85,22 +86,30 @@ fun NewAlert(onBack: () -> Unit) {
             painter = painterResource(id= R.drawable.sendalertbutton),
             contentDescription = "Send Alert Button",
             modifier = Modifier.padding(start = 25.dp, bottom = 50.dp).clickable{
+                if (title.isBlank() || content.isBlank()) {
+                    alertMessage = "All fields must be filled!"
+                    showSuccessAlert = true
+                    return@clickable
+                }
                 val alert = NotificationData(
                     title = title,
                     message = content,
                 )
                 globalNotifications.add(alert)
+                alertMessage = "Alert Sent Succesfully"
                 showSuccessAlert = true
             }
         )
         IDKAlert(
             showDialog = showSuccessAlert,
-            message = "Alert Sent Succesfully",
+            message = alertMessage,
             onDismiss = {
                 showSuccessAlert = false
-                onBack()
+                if (alertMessage == "Alert Sent Succesfully") {
+                    onBack()
+                }
             },
-            title = "Success!!"
+            title = if (alertMessage == "All fields must be filled!") "Error" else "Success!!"
 
         )
     }

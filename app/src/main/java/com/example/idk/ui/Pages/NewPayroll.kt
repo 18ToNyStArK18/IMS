@@ -235,6 +235,11 @@ fun NewPayroll(onBack: () -> Unit){
             painter = painterResource(id = R.drawable.add),
             contentDescription = "Add New Employee",
             modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable {
+                if (Id.isBlank() || BasicPay.isBlank() || HRA.isBlank() || Travel.isBlank() || PF.isBlank() || TDS.isBlank() || AccountNumber.isBlank() || IFSCCode.isBlank() || StartDay.isBlank()) {
+                    successMessage = "All fields must be filled!"
+                    showSuccessAlert = true
+                    return@clickable
+                }
                 val employee = globalEmployees.find { it.empId == Id }
                 if (employee != null) {
                     val basic = BasicPay.toDoubleOrNull() ?: 0.0
@@ -276,11 +281,11 @@ fun NewPayroll(onBack: () -> Unit){
             message = successMessage,
             onDismiss = {
                 showSuccessAlert = false
-                if (successMessage != "Employee not found!") {
+                if (successMessage != "Employee not found!" && successMessage != "All fields must be filled!") {
                     onBack() // Sends you back to the grid to see your new course
                 }
             },
-            title = if (successMessage == "Employee not found!") "Error" else "Success!!"
+            title = if (successMessage == "Employee not found!" || successMessage == "All fields must be filled!") "Error" else "Success!!"
         )
     }
 

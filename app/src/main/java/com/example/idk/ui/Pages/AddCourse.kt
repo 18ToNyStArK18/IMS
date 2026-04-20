@@ -27,6 +27,7 @@ fun AddCourse(onBack: () -> Unit) {
         mutableStateListOf<LogisticRow>()
     }
     var showSuccessAlert by remember { mutableStateOf(false) }
+    var alertMessage by remember { mutableStateOf("") }
     var title by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
     var des by remember { mutableStateOf("") }
@@ -220,6 +221,11 @@ fun AddCourse(onBack: () -> Unit) {
             modifier = Modifier
                 .padding(bottom = 38.dp, start = 110.dp)
                 .clickable {
+                    if (title.isBlank() || code.isBlank() || des.isBlank() || takenByRaw.isBlank() || metricsRaw.isBlank() || type.isBlank()) {
+                        alertMessage = "All fields must be filled!"
+                        showSuccessAlert = true
+                        return@clickable
+                    }
                     val instructorsList = takenByRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }
                     val metricParts = metricsRaw.split("-").map { it.trim() }
                     val lech = metricParts.getOrNull(0)?.toIntOrNull()?.toString() ?: "0"
@@ -239,17 +245,20 @@ fun AddCourse(onBack: () -> Unit) {
                         logistics = logisticsList.toMutableList()
                     )
                     allCourses.add(newCourse)
+                    alertMessage = "Course Added Succesfully"
                     showSuccessAlert = true
                 }
         )
         IDKAlert(
             showDialog = showSuccessAlert,
-            message = "Course Added Succesfully",
+            message = alertMessage,
             onDismiss = {
                 showSuccessAlert = false
-                onBack()
+                if (alertMessage == "Course Added Succesfully") {
+                    onBack()
+                }
             },
-            title = "Success!!"
+            title = if (alertMessage == "All fields must be filled!") "Error" else "Success!!"
         )
     }
 }

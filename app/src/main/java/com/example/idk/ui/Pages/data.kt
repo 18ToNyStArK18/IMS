@@ -138,7 +138,7 @@ val allCourses = mutableListOf<CourseData>(
     CourseData(
         title = "Computer Graphics",
         instructors = listOf("Raghavendra GS", "Veda Vyas", "Ayush Daga"),
-        credits = "4",
+        credits = "2",
         courseCode = "CS7.302",
         type = "Elective",
         lechHours = "3",

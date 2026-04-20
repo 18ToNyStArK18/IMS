@@ -26,6 +26,7 @@ import com.example.idk.ui.Pages.globalEmployees
 @Composable
 fun NewEmployeeForm(onBack: () -> Unit){
     var showSuccessAlert by remember { mutableStateOf(false) }
+    var alertMessage by remember { mutableStateOf("") }
     var FirstName by remember { mutableStateOf(value = "") }
     var LastName by remember { mutableStateOf(value = "") }
     var ContactEmail by remember { mutableStateOf(value = "") }
@@ -253,6 +254,11 @@ fun NewEmployeeForm(onBack: () -> Unit){
             painter = painterResource(id = R.drawable.add),
             contentDescription = "Add New Employee",
             modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable{
+                if (FirstName.isBlank() || LastName.isBlank() || ContactEmail.isBlank() || ContactNumber.isBlank() || Role.isBlank() || Department.isBlank() || Salary.isBlank() || papersPublished.isBlank() || courses.isBlank() || type.isBlank() || qualifications.isBlank()) {
+                    alertMessage = "All fields must be filled!"
+                    showSuccessAlert = true
+                    return@clickable
+                }
                 val emp = EmployeeDetailsClass(
                     name = FirstName + LastName,
                     qualifications = qualifications,
@@ -268,17 +274,20 @@ fun NewEmployeeForm(onBack: () -> Unit){
                     contactEmail = ContactEmail
                 )
                 globalEmployees.add(emp)
+                alertMessage = "Employee Added Successfully!"
                 showSuccessAlert = true
             }
         )
         IDKAlert(
             showDialog = showSuccessAlert,
-            message = "Employee Added Successfully!",
+            message = alertMessage,
             onDismiss = {
                 showSuccessAlert = false
-                onBack()
+                if (alertMessage == "Employee Added Successfully!") {
+                    onBack()
+                }
             },
-            title = "Success!!"
+            title = if (alertMessage == "All fields must be filled!") "Error" else "Success!!"
 
         )
     }
