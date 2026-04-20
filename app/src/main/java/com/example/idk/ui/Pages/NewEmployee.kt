@@ -194,7 +194,7 @@ fun NewEmployeeForm(onBack: () -> Unit){
         }
         Spacer(Modifier.height(15.dp))
 
-        //Papers Publised
+        //Papers Published
         Text("Papers published",modifier = Modifier.padding(start = 40.dp))
         Spacer(Modifier.height(10.dp))
         Box(modifier = Modifier.padding(start = 40.dp)){
@@ -214,7 +214,7 @@ fun NewEmployeeForm(onBack: () -> Unit){
         Spacer(Modifier.height(15.dp))
 
         //Courses
-        Text("Courses Taken(comma seperated)",modifier = Modifier.padding(start = 40.dp))
+        Text("Teaching Courses (comma separated codes)",modifier = Modifier.padding(start = 40.dp))
         Spacer(Modifier.height(10.dp))
         Box(modifier = Modifier.padding(start = 40.dp)){
             Image(
@@ -254,13 +254,13 @@ fun NewEmployeeForm(onBack: () -> Unit){
             painter = painterResource(id = R.drawable.add),
             contentDescription = "Add New Employee",
             modifier = Modifier.padding(top=30.dp,start=110.dp,bottom = 30.dp).clickable{
-                if (FirstName.isBlank() || LastName.isBlank() || ContactEmail.isBlank() || ContactNumber.isBlank() || Role.isBlank() || Department.isBlank() || Salary.isBlank() || papersPublished.isBlank() || courses.isBlank() || type.isBlank() || qualifications.isBlank()) {
+                if (FirstName.isBlank() || LastName.isBlank() || ContactEmail.isBlank() || Role.isBlank() || Department.isBlank() || Salary.isBlank() || papersPublished.isBlank() || courses.isBlank() || type.isBlank() || qualifications.isBlank()) {
                     alertMessage = "All fields must be filled!"
                     showSuccessAlert = true
                     return@clickable
                 }
                 val emp = EmployeeDetailsClass(
-                    name = FirstName + LastName,
+                    name = FirstName + " " + LastName,
                     qualifications = qualifications,
                     designation = Role,
                     salary = Salary,
