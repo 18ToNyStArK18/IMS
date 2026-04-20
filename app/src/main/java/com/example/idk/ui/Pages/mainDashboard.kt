@@ -15,7 +15,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 // IMPORTANT: This import connects your code to your 'res' folder
 import com.example.idk.R
 import androidx.compose.ui.unit.sp
@@ -27,7 +29,12 @@ fun Dashboard(
     onCoursesClick: () -> Unit,
     onHrClick: () -> Unit,
     onStudentManagementClick: () -> Unit,
-    onSendAlertsClick: () -> Unit
+    onSendAlertsClick: () -> Unit,
+    onEmployeeClick: () -> Unit,
+    onPayslipsClick: () -> Unit,
+    onLeavesClick: () -> Unit,
+    onAddPayrollClick: () -> Unit,
+    onAddEmployeeClick: () -> Unit
 ){
 
     var unread by remember {mutableStateOf(value = true)}
@@ -78,7 +85,25 @@ fun Dashboard(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
-        //TODO: search box this is kindof wrong need to chnage it later
+        val destinations = listOf(
+            "Courses" to onCoursesClick,
+            "HR Dashboard" to onHrClick,
+            "Student Management" to onStudentManagementClick,
+            "Students" to onStudentManagementClick,
+            "Send Alerts" to onSendAlertsClick,
+            "Settings" to onSettingsClick,
+            "Notifications" to onNotificationClick,
+            "Employees" to onEmployeeClick,
+            "Payslips" to onPayslipsClick,
+            "Leaves" to onLeavesClick,
+            "Add Payroll" to onAddPayrollClick,
+            "Add Employee" to onAddEmployeeClick
+        )
+
+        val searchResults = if (searchtext.isNotBlank()) {
+            destinations.filter { it.first.contains(searchtext, ignoreCase = true) }
+        } else emptyList()
+
         Box(
             modifier = Modifier.fillMaxWidth()
         )
@@ -109,8 +134,40 @@ fun Dashboard(
             Icon(
                 painter = painterResource(id = R.drawable.search_icon),
                 contentDescription = "Search_Icon",
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 56.19.dp).size(width = 18.61.dp , height = 18.61.dp).clickable{}
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = 56.19.dp)
+                    .size(width = 18.61.dp, height = 18.61.dp)
+                    .clickable {
+                        searchResults.firstOrNull()?.let {
+                            searchtext = ""
+                            it.second()
+                        }
+                    }
             )
+
+            Box(
+                modifier = Modifier
+                    .padding(top = 40.dp)
+            ) {
+                DropdownMenu(
+                    expanded = searchResults.isNotEmpty(),
+                    onDismissRequest = { },
+                    offset = DpOffset(35.dp,0.dp),
+                    modifier = Modifier.width(390.dp),
+                    properties = PopupProperties(focusable = false)
+                ) {
+                    searchResults.distinctBy { it.second }.forEach { result ->
+                        DropdownMenuItem(
+                            text = { Text(result.first) },
+                            onClick = {
+                                searchtext = ""
+                                result.second()
+                            }
+                        )
+                    }
+                }
+            }
         }
         Spacer(modifier = Modifier.height(35.dp))
         Image(

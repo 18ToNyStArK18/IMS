@@ -72,7 +72,12 @@ fun AppNavigation() {
                 onCoursesClick = { navController.navigate(Screen.Courses.route) },
                 onHrClick = { navController.navigate(Screen.HRDashboard.route) },
                 onStudentManagementClick = { navController.navigate(Screen.Students.route) },
-                onSendAlertsClick = { navController.navigate(Screen.NewAlert.route) }
+                onSendAlertsClick = { navController.navigate(Screen.NewAlert.route) },
+                onEmployeeClick = { navController.navigate(Screen.Employee.route) },
+                onPayslipsClick = { navController.navigate(Screen.PaySlips.route) },
+                onLeavesClick = { navController.navigate(Screen.Leaves.route) },
+                onAddPayrollClick = { navController.navigate(Screen.NewPayroll.route) },
+                onAddEmployeeClick = { navController.navigate(Screen.NewEmployeeForm.route) }
             )
         }
 
