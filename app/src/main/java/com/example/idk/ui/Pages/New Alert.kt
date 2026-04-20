@@ -97,7 +97,9 @@ fun NewAlert(onBack: () -> Unit) {
             onDismiss = {
                 showSuccessAlert = false
                 onBack()
-            }
+            },
+            title = "Success!!"
+
         )
     }
 

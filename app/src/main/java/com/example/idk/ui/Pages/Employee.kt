@@ -41,9 +41,10 @@ data class EmployeeDetailsClass(
     val papersPublished: String,
     val leavesLeft: String,
     val currentCourses: String,
-    val empId : String,
+    val empId: String,
     val contactEmail: String,
 )
+
 val globalEmployees = mutableListOf<EmployeeDetailsClass>(
     EmployeeDetailsClass(
         name = "Erwin Smith",
@@ -73,7 +74,7 @@ val globalEmployees = mutableListOf<EmployeeDetailsClass>(
         currentCourses = "CS4.201",
         empId = "2",
         contactEmail = "abc@gmail.com"
-        ),
+    ),
 
     EmployeeDetailsClass(
         name = "Levi Ackerman",
@@ -120,8 +121,9 @@ val globalEmployees = mutableListOf<EmployeeDetailsClass>(
         contactEmail = "abc@gmail.com"
     )
 )
+
 @Composable
-fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
+fun Employee(onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val employees = remember { globalEmployees.toMutableStateList() }
@@ -131,11 +133,12 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
         val matchesSearch = employee.name.contains(searchtext, ignoreCase = true) ||
                 employee.empId.contains(searchtext) || searchtext == ""
         val matchesFilterStatus = filterStatus.isEmpty() || filterStatus.contains(employee.status)
-        val matchesFilterDesignation = filterDesignation.isEmpty() || filterDesignation.contains(employee.designation)
+        val matchesFilterDesignation =
+            filterDesignation.isEmpty() || filterDesignation.contains(employee.designation)
         matchesSearch && matchesFilterStatus && matchesFilterDesignation
     }
     var showSuccessAlert by remember { mutableStateOf(false) }
-    Column(){
+    Column() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -150,7 +153,7 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
                     .padding(start = 35.dp)
                     .size(45.dp)
                     .align(Alignment.CenterStart)
-                    .clickable {onBack() }
+                    .clickable { onBack() }
             )
             Text(
                 "Employees",
@@ -249,7 +252,7 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
                 Spacer(modifier = Modifier.height(8.dp))
                 FilterSection(
                     title = "Designation",
-                    options = listOf("Prof" , "AsstProf" , "TA"),
+                    options = listOf("Prof", "AsstProf", "TA"),
                     selectedItems = filterDesignation,
                     onToggle = { item ->
                         if (filterDesignation.contains(item)) filterDesignation.remove(item) else filterDesignation.add(
@@ -277,7 +280,7 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
                         globalEmployees.removeAt(globalIndex)
                     }
                     showSuccessAlert = true
-                }, onClick = {onEmployeeClick(Leave.empId)})
+                }, onClick = { onEmployeeClick(Leave.empId) })
             }
         }
         IDKAlert(
@@ -285,29 +288,73 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
             message = "Employee Deleted Successfully!",
             onDismiss = {
                 showSuccessAlert = false
-            }
+            },
+            title = "Success!!"
+
         )
     }
 }
+
 @Composable
-fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit , onClick: ()->Unit) {
-    Row(modifier = Modifier.padding(start = 25.dp).fillMaxWidth()){
-        Box(modifier = Modifier.clickable{onClick()}){
+fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit, onClick: () -> Unit) {
+    Row(modifier = Modifier
+        .padding(start = 25.dp)
+        .fillMaxWidth()) {
+        Box(modifier = Modifier.clickable { onClick() }) {
             Image(
                 painter = painterResource(id = R.drawable.employeecard),
                 contentDescription = null
             )
-            Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.width(340.dp)){
-                Text(data.name, fontSize = 12.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(100.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
-                Text(data.empId, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(50.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
-                Text(data.designation, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(65.dp).padding(top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
-                Text(data.status, fontSize = 11.sp, fontWeight = FontWeight.Bold,modifier = Modifier.width(60.dp).padding( top =11.dp).horizontalScroll(rememberScrollState()), textAlign = TextAlign.Center)
+            Row(
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                modifier = Modifier.width(340.dp)
+            ) {
+                Text(
+                    data.name,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(100.dp)
+                        .padding(top = 11.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    data.empId,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(50.dp)
+                        .padding(top = 11.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    data.designation,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(65.dp)
+                        .padding(top = 11.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    data.status,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(60.dp)
+                        .padding(top = 11.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    textAlign = TextAlign.Center
+                )
             }
         }
         Image(
             painter = painterResource(id = R.drawable.delete),
             contentDescription = null,
-            modifier = Modifier.clickable{
+            modifier = Modifier.clickable {
                 onDelete("Delete")
             }
         )

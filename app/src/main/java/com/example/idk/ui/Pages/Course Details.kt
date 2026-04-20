@@ -174,7 +174,9 @@ fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
             onDismiss = {
                 showSuccessAlert = false
                 onBack()
-            }
+            },
+            title = "Success!!"
+
         )
     }
 }

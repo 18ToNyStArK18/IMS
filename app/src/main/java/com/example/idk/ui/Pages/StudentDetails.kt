@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.example.idk.ui.Pages.IDKAlert
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,6 +44,8 @@ data class StudentDetailsClass(
 
 @Composable
 fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseClick: (String)-> Unit) {
+    var showDialog by remember { mutableStateOf(false) }
+    var showSuccessAlert by remember { mutableStateOf(false) }
 
     Column() {
         Box(
@@ -65,6 +68,15 @@ fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseCli
                 "Student Details",
                 modifier = Modifier.align(Alignment.Center),
                 fontSize = 25.sp
+            )
+            Image(
+                painter = painterResource(id = R.drawable.edit),
+                contentDescription = "edit",
+                modifier = Modifier
+                    .padding(end = 35.dp)
+                    .size(45.dp)
+                    .align(Alignment.CenterEnd)
+                    .clickable { showDialog = true }
             )
 
         }
@@ -92,6 +104,125 @@ fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseCli
             }
         }
     }
+
+    if (showDialog) {
+        EditBatchDialog(
+            data = data,
+            onDismissRequest = { showDialog = false },
+            onSaveRequest = { selected ->
+                if (selected.isNotEmpty()) {
+                    val newType = when {
+                        selected.startsWith("UG") -> "UG"
+                        selected.startsWith("PG") -> "PG"
+                        else -> "Alumni"
+                    }
+                    val newYear = if (selected.contains("2K")) "2K" + selected.substringAfter("2K") else ""
+
+                    val prevYearInt = data.batchYear.replace("2K", "20").toIntOrNull()
+                    val prevGradYearInt = data.gradYear.toIntOrNull()
+                    val newYearInt = newYear.replace("2K", "20").toIntOrNull()
+
+                    val newGradYear = if (newType == "Alumni") {
+                        "N/A"
+                    } else if (prevYearInt != null && prevGradYearInt != null && newYearInt != null) {
+                        val diff = newYearInt - prevYearInt
+                        (prevGradYearInt + diff).toString()
+                    } else if (newYearInt != null) {
+                        (newYearInt + if (newType == "UG") 4 else 2).toString()
+                    } else {
+                        data.gradYear
+                    }
+
+                    val index = globalStudents.indexOfFirst { it.rollNumber == data.rollNumber }
+                    if (index != -1) {
+                        globalStudents[index] = data.copy(
+                            batchType = newType, 
+                            batchYear = newYear,
+                            gradYear = newGradYear
+                        )
+                        showSuccessAlert = true
+                    }
+                }
+                showDialog = false
+            }
+        )
+    }
+
+    IDKAlert(
+        showDialog = showSuccessAlert,
+        title = "Success",
+        message = "Batch successfully updated!",
+        onDismiss = { showSuccessAlert = false }
+    )
+}
+
+@Composable
+fun SingleSelectFilterSection(
+    options: List<String>,
+    selectedItem: String,
+    onSelect: (String) -> Unit
+) {
+    Column(modifier = Modifier.padding(vertical = 2.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start
+        ) {
+            options.forEach { option ->
+                FilterChip(
+                    text = option,
+                    isSelected = selectedItem == option,
+                    onClick = { onSelect(option) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun EditBatchDialog(
+    data: StudentDetailsClass,
+    onDismissRequest: () -> Unit,
+    onSaveRequest: (String) -> Unit
+) {
+    var selectedBatch by remember { mutableStateOf(
+        if (data.batchYear.isNotEmpty()) data.batchType + data.batchYear else data.batchType
+    ) }
+
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = "Change Batch", fontWeight = FontWeight.Bold)
+        },
+        text = {
+            Column {
+                Text(
+                    "Batches", fontSize = 18.sp, fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                SingleSelectFilterSection(
+                    options = listOf("UG2K25", "UG2K24", "UG2K23"),
+                    selectedItem = selectedBatch,
+                    onSelect = { selectedBatch = it }
+                )
+
+                SingleSelectFilterSection(
+                    options = listOf("PG2K25", "PG2K24", "Alumni"),
+                    selectedItem = selectedBatch,
+                    onSelect = { selectedBatch = it }
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSaveRequest(selectedBatch) }) {
+                Text("Save")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text("Cancel")
+            }
+        }
+    )
 }
 
 @Composable

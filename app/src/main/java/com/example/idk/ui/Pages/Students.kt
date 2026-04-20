@@ -23,7 +23,7 @@ import com.example.idk.R
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.verticalScroll
 
-val globalStudents = listOf(
+val globalStudents = mutableStateListOf(
     StudentDetailsClass(
         name = "Monkey D. Luffy",
         branch = "CSE",
@@ -240,7 +240,7 @@ fun Students(onBack: () -> Unit , onStudentSelect:(String) -> Unit) {
                 Spacer(modifier = Modifier.height(8.dp))
                 FilterSection(
                     title = "Batches",
-                    options = listOf("UG2K25", "UG2K24", "UG2K23", "UG2K22"),
+                    options = listOf("UG2K25", "UG2K24", "UG2K23"),
                     selectedItems = batch,
                     onToggle = { item ->
                         if (batch.contains(item)) batch.remove(item) else batch.add(

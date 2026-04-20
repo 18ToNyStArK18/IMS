@@ -24,6 +24,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 
+const val ADMIN_PIN = "1234"
+
 data class PaySlipClass(
     val empName: String,
     val department: String,
@@ -90,8 +92,13 @@ val paySlipList = mutableListOf<PaySlipClass>(
 fun PaySlips(onBack: () -> Unit) {
     var showSuccessAlert by remember { mutableStateOf(false) }
     var msg by remember { mutableStateOf(value = "") }
+    var alertTitle by remember { mutableStateOf(value = "Success") }
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
+    var showPinDialog by remember { mutableStateOf(false) }
+    var enteredPin by remember { mutableStateOf("") }
+    var targetStatus by remember { mutableStateOf("") }
+    var targetPayslip by remember { mutableStateOf<PaySlipClass?>(null) }
     val slips = remember { paySlipList.toMutableStateList() }
     val filter = remember { mutableStateListOf<String>() }
     val slipsFiter = slips.filter { payslip ->
@@ -223,25 +230,45 @@ fun PaySlips(onBack: () -> Unit) {
         ) {
             items(items = slipsFiter) { payslip ->
                 PayslipCard(data = payslip, onStatusChange = { newStatus ->
-                    // Find the index and update the list to trigger a redraw
-                    val index = paySlipList.indexOf(payslip)
-                    if (index != -1) {
-                        paySlipList[index] = payslip.copy(status = newStatus)
-                        val slipindex = slips.indexOf(payslip)
-                        slips[slipindex] = payslip.copy(status = newStatus)
-                    }
-                    showSuccessAlert = true;
-                    msg = "Payslip ${newStatus} Successfully";
+                    targetStatus = newStatus
+                    targetPayslip = payslip
+                    enteredPin = ""
+                    showPinDialog = true
                 })
             }
         }
         IDKAlert(
             showDialog = showSuccessAlert,
+            title = alertTitle,
             message = msg,
             onDismiss = {
                 showSuccessAlert = false
             }
         )
+
+        if (showPinDialog) {
+            AuthPopup(
+                onDismiss = { showPinDialog = false },
+                onOtpSubmit = { pin ->
+                    showPinDialog = false
+                    if (pin == ADMIN_PIN) {
+                        val index = paySlipList.indexOf(targetPayslip)
+                        if (index != -1) {
+                            paySlipList[index] = targetPayslip!!.copy(status = targetStatus)
+                            val slipindex = slips.indexOf(targetPayslip)
+                            slips[slipindex] = targetPayslip!!.copy(status = targetStatus)
+                        }
+                        alertTitle = "Success"
+                        showSuccessAlert = true
+                        msg = "Payslip $targetStatus Successfully"
+                    } else {
+                        alertTitle = "Error"
+                        showSuccessAlert = true
+                        msg = "Incorrect PIN"
+                    }
+                }
+            )
+        }
     }
 }
 

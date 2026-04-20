@@ -19,8 +19,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="papersinput" />
-                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/Papersinput.svg" />
+                            <entry key="outputName" value="tick" />
+                            <entry key="sourceFile" value="$PROJECT_DIR$/assets/Tick.svg" />
                           </map>
                         </option>
                       </PersistentState>

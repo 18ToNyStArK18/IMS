@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun IDKAlert(
     showDialog: Boolean,
+    title: String,
     message: String,
     onDismiss: () -> Unit
 ) {
@@ -22,7 +23,7 @@ fun IDKAlert(
                 }
             },
             title = {
-                Text(text = "Success!", fontWeight = FontWeight.Bold , color = Color.Black)
+                Text(text = title, fontWeight = FontWeight.Bold , color = Color.Black)
             },
             text = {
                 Text(text = message , color = Color.Black)

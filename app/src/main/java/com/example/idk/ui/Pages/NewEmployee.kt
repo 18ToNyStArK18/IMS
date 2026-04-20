@@ -275,7 +275,9 @@ fun NewEmployeeForm(onBack: () -> Unit){
             onDismiss = {
                 showSuccessAlert = false
                 onBack()
-            }
+            },
+            title = "Success!!"
+
         )
     }
 

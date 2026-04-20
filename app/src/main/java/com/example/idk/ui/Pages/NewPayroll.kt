@@ -263,7 +263,8 @@ fun NewPayroll(onBack: () -> Unit){
             onDismiss = {
                 showSuccessAlert = false
                 onBack() // Sends you back to the grid to see your new course
-            }
+            },
+            title = "Success!!"
         )
     }
 

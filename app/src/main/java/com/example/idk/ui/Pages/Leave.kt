@@ -264,7 +264,9 @@ fun Leaves(onBack: () -> Unit) {
             message = msg,
             onDismiss = {
                 showSuccessAlert = false
-            }
+            },
+            title = "Success!!"
+
         )
     }
 }

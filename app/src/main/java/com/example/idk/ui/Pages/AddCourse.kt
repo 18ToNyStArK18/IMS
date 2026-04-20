@@ -245,7 +245,8 @@ fun AddCourse(onBack: () -> Unit) {
             onDismiss = {
                 showSuccessAlert = false
                 onBack()
-            }
+            },
+            title = "Success!!"
         )
     }
 }

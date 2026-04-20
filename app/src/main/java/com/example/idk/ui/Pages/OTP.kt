@@ -71,7 +71,7 @@ fun OtpBox(
     }
 }
 @Composable
-fun AuthPopup(onDismiss: () -> Unit) {
+fun AuthPopup(onDismiss: () -> Unit, onOtpSubmit: (String) -> Unit) {
     val otpValues = remember { mutableStateListOf("", "", "", "") }
     val focusRequesters = remember { List(4) { FocusRequester() } }
 
@@ -110,6 +110,10 @@ fun AuthPopup(onDismiss: () -> Unit) {
                                 if (newValue.isNotEmpty()) {
                                     otpValues[index] = newValue
                                     if (index < 3) focusRequesters[index + 1].requestFocus()
+                                    
+                                    if (otpValues.all { it.isNotEmpty() }) {
+                                        onOtpSubmit(otpValues.joinToString(""))
+                                    }
                                 } else {
                                     otpValues[index] = ""
                                 }
