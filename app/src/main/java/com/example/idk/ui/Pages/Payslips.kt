@@ -46,7 +46,7 @@ val paySlipList = mutableListOf<PaySlipClass>(
         netAmount = "400000.00",
         startDate = "01-04-2026",
         empId = "1",
-        status = "Processed",
+        status = "Accepted",
         IFSC = "SCBK0000001",
         BankNumber = "1234567"
     ),
@@ -70,7 +70,7 @@ val paySlipList = mutableListOf<PaySlipClass>(
         netAmount = "300000.00",
         startDate = "01-04-2026",
         empId = "3",
-        status = "Processed",
+        status = "Accepted",
         IFSC = "SCBK0000003",
         BankNumber = "1234567"
     ),
@@ -205,11 +205,11 @@ fun PaySlips(onBack: () -> Unit) {
                 }
                 // FILTER SECTION
                 Text(
-                    "Batches", fontSize = 18.sp, fontWeight = FontWeight.Bold
+                    "Status", fontSize = 18.sp, fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 FilterSection(
-                    title = "Batches",
+                    title = "Status",
                     options = listOf("Pending", "Accepted", "Rejected"),
                     selectedItems = filter,
                     onToggle = { item ->
