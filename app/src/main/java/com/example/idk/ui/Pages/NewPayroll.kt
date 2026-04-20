@@ -33,6 +33,7 @@ fun NewPayroll(onBack: () -> Unit){
     var IFSCCode by remember { mutableStateOf(value = "") }
     var StartDay by remember { mutableStateOf(value = "") }
     var showSuccessAlert by remember { mutableStateOf(false) }
+    var successMessage by remember { mutableStateOf("") }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){
         Box(
             modifier = Modifier
@@ -252,19 +253,31 @@ fun NewPayroll(onBack: () -> Unit){
                         IFSC = IFSCCode,
                         BankNumber = AccountNumber
                     )
-                    paySlipList.add(newPaySlip)
+                    val existingIndex = paySlipList.indexOfFirst { it.empId == Id }
+                    if (existingIndex != -1) {
+                        paySlipList[existingIndex] = newPaySlip
+                        successMessage = "Payroll Updated Successfully!"
+                    } else {
+                        paySlipList.add(newPaySlip)
+                        successMessage = "Payroll Added Successfully!"
+                    }
+                    showSuccessAlert = true
+                } else {
+                    successMessage = "Employee not found!"
+                    showSuccessAlert = true
                 }
-                showSuccessAlert = true
             }
         )
         IDKAlert(
             showDialog = showSuccessAlert,
-            message = "Payroll Added Successfully!",
+            message = successMessage,
             onDismiss = {
                 showSuccessAlert = false
-                onBack() // Sends you back to the grid to see your new course
+                if (successMessage != "Employee not found!") {
+                    onBack() // Sends you back to the grid to see your new course
+                }
             },
-            title = "Success!!"
+            title = if (successMessage == "Employee not found!") "Error" else "Success!!"
         )
     }
 
