@@ -123,7 +123,7 @@ val globalEmployees = mutableListOf<EmployeeDetailsClass>(
 )
 
 @Composable
-fun Employee(onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
+fun Employee(isAdminUser: Boolean = false, onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val employees = remember { globalEmployees.toMutableStateList() }
@@ -271,7 +271,7 @@ fun Employee(onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(items = employeeFilter) { Leave ->
-                EmployeeCard(data = Leave, onDelete = { newStatus ->
+                EmployeeCard(data = Leave, isAdminUser = isAdminUser, onDelete = { newStatus ->
                     // Find the index and update the list to trigger a redraw
                     val index = employees.indexOf(Leave)
                     if (index != -1) {
@@ -296,7 +296,7 @@ fun Employee(onBack: () -> Unit, onEmployeeClick: (String) -> Unit) {
 }
 
 @Composable
-fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit, onClick: () -> Unit) {
+fun EmployeeCard(data: EmployeeDetailsClass, isAdminUser: Boolean = false, onDelete: (String) -> Unit, onClick: () -> Unit) {
     Row(modifier = Modifier
         .padding(start = 25.dp)
         .fillMaxWidth()) {
@@ -351,13 +351,15 @@ fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit, onClick
                 )
             }
         }
-        Image(
-            painter = painterResource(id = R.drawable.delete),
-            contentDescription = null,
-            modifier = Modifier.clickable {
-                onDelete("Delete")
-            }
-        )
+        if (isAdminUser) {
+            Image(
+                painter = painterResource(id = R.drawable.delete),
+                contentDescription = null,
+                modifier = Modifier.clickable {
+                    onDelete("Delete")
+                }
+            )
+        }
 
     }
 }

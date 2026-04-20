@@ -1,14 +1,14 @@
 package com.example.idk.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.idk.ui.components.*
 import androidx.navigation.navArgument
 import androidx.navigation.NavType
+import androidx.compose.runtime.*
+import kotlin.math.log
 
 sealed class Screen(val route: String) {
     object Login : Screen("login")
@@ -48,6 +48,8 @@ sealed class Screen(val route: String) {
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
+    var isAdminUser by remember { mutableStateOf(false) }
+    var loggedInStudentRoll by remember { mutableStateOf("") }
 
     NavHost(
         navController = navController,
@@ -56,15 +58,27 @@ fun AppNavigation() {
 
         composable(Screen.Login.route) {
             LoginBox(onLoginClick = { user, pass ->
+                if (user.equals("admin", ignoreCase = true)) {
+                    isAdminUser = true
+                    loggedInStudentRoll = ""
+                } else {
+                    isAdminUser = false
+                    val matchedStudent = globalStudents.find { it.rollNumber == user }
+                    loggedInStudentRoll = matchedStudent?.rollNumber ?: globalStudents[0].rollNumber
+                }
                 navController.navigate(Screen.Dashboard.route)
             })
         }
 
         composable(Screen.Dashboard.route) {
             Dashboard(
+                isAdminUser = isAdminUser,
+                loggedInStudentRoll = loggedInStudentRoll,
                 onNotificationClick = { navController.navigate(Screen.Notifications.route) },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) },
                 onLogoutClick = {
+                    isAdminUser = false
+                    loggedInStudentRoll = ""
                     navController.navigate(Screen.Login.route) {
                         popUpTo(Screen.Dashboard.route) { inclusive = true }
                     }
@@ -110,6 +124,7 @@ fun AppNavigation() {
 
         composable(Screen.Employee.route) {
             Employee(
+                isAdminUser = isAdminUser,
                 onBack = { navController.popBackStack() },
                 onEmployeeClick = { id ->
                     navController.navigate(Screen.EmployeeDetails.createRoute(id))
@@ -136,6 +151,7 @@ fun AppNavigation() {
         }
         composable(Screen.Courses.route) {
             Courses(
+                isAdminUser = isAdminUser,
                 onBack = { navController.popBackStack() },
                 onCourseClick = { code ->
                     navController.navigate(Screen.CourseDetails.createRoute(code))
@@ -153,6 +169,8 @@ fun AppNavigation() {
 
             if (selectedCourse != null) {
                 CourseDetiledPage(
+                    isAdminUser = isAdminUser,
+                    loggedInStudentRoll = loggedInStudentRoll,
                     course = selectedCourse,
                     onBack = { navController.popBackStack() }
                 )

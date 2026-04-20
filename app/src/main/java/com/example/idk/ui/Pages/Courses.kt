@@ -71,7 +71,7 @@ val allCourses = mutableListOf<CourseData>(
 )
 
 @Composable
-fun Courses(onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick: () -> Unit) {
+fun Courses(isAdminUser: Boolean = false, onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick: () -> Unit) {
     var searchtext by remember { mutableStateOf(value = "") }
     val filteredCourses = remember(searchtext) {
         if (searchtext.isEmpty()) {
@@ -105,14 +105,16 @@ fun Courses(onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick:
                 modifier = Modifier.align(Alignment.Center),
                 fontSize = 25.sp
             )
-            Image(
-                painter = painterResource(id = R.drawable.plus),
-                contentDescription = null,
-                modifier = Modifier
-                    .align(alignment = Alignment.CenterEnd)
-                    .padding(end = 28.dp)
-                    .clickable {addCourseClick()}
-            )
+            if (isAdminUser) {
+                Image(
+                    painter = painterResource(id = R.drawable.plus),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .align(alignment = Alignment.CenterEnd)
+                        .padding(end = 28.dp)
+                        .clickable {addCourseClick()}
+                )
+            }
         }
         Spacer(modifier = Modifier.height(20.dp))
         //search bar

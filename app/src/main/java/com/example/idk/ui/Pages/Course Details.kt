@@ -22,7 +22,7 @@ import com.example.idk.ui.Pages.IDKAlert
 
 
 @Composable
-fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
+fun CourseDetiledPage(course: CourseData, onBack: () -> Unit, isAdminUser: Boolean = false, loggedInStudentRoll: String = "") {
     var showSuccessAlert by remember { mutableStateOf(false) }
     val logisticsList = remember { course.logistics.toMutableStateList() }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
@@ -117,8 +117,9 @@ fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
                             BasicTextField(
                                 value = logistic.field1,
                                 onValueChange = { newValue ->
-                                    logisticsList[index] = logistic.copy(field1 = newValue)
+                                    if(isAdminUser) logisticsList[index] = logistic.copy(field1 = newValue)
                                 },
+                                readOnly = !isAdminUser,
                                 modifier = Modifier
                                     .width(165.dp)
                                     .padding(horizontal = 25.dp, vertical = 12.dp),
@@ -127,8 +128,9 @@ fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
                             BasicTextField(
                                 value = logistic.field2,
                                 onValueChange = { newValue ->
-                                    logisticsList[index] = logistic.copy(field2 = newValue)
+                                    if(isAdminUser) logisticsList[index] = logistic.copy(field2 = newValue)
                                 },
+                                readOnly = !isAdminUser,
                                 modifier = Modifier
                                     .width(166.dp)
                                     .padding(horizontal = 25.dp, vertical = 12.dp),
@@ -139,38 +141,74 @@ fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
 
                     Spacer(modifier = Modifier.weight(1f))
 
-                    Image(
-                        painter = painterResource(id = R.drawable.delete),
-                        contentDescription = "Delete Row",
-                        modifier = Modifier
-                            .padding(end = 25.dp)
-                            .clickable {
-                                logisticsList.removeAt(index)
-                            }
-                    )
+                    if (isAdminUser) {
+                        Image(
+                            painter = painterResource(id = R.drawable.delete),
+                            contentDescription = "Delete Row",
+                            modifier = Modifier
+                                .padding(end = 25.dp)
+                                .clickable {
+                                    logisticsList.removeAt(index)
+                                }
+                        )
+                    }
                 }
             }
         }
-        Image(
-            painter = painterResource(id = R.drawable.add_row),
-            contentDescription = null,
-            modifier = Modifier.padding(start =168.dp,top=10.dp, bottom = 10.dp).clickable{
-                logisticsList.add(LogisticRow("",""))
-            }
-        )
+        if (isAdminUser) {
+            Image(
+                painter = painterResource(id = R.drawable.add_row),
+                contentDescription = null,
+                modifier = Modifier.padding(start =168.dp,top=10.dp, bottom = 10.dp).clickable{
+                    logisticsList.add(LogisticRow("",""))
+                }
+            )
+        }
         Spacer(Modifier.weight(1f))
-        Image(
-            painter = painterResource(id = R.drawable.savechanges),
-            contentDescription = null,
-            modifier = Modifier.padding(bottom = 38.dp,start= 30.dp ).clickable {
-                course.logistics.clear()
-                course.logistics.addAll(logisticsList)
-                showSuccessAlert = true
+        
+        if (isAdminUser) {
+            Image(
+                painter = painterResource(id = R.drawable.savechanges),
+                contentDescription = null,
+                modifier = Modifier.padding(bottom = 38.dp,start= 30.dp ).clickable {
+                    course.logistics.clear()
+                    course.logistics.addAll(logisticsList)
+                    showSuccessAlert = true
+                }
+            )
+        } else {
+            val studentIndex = globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
+            val student = if (studentIndex != -1) globalStudents[studentIndex] else null
+            val isEnrolled = student?.currentCourses?.any { it.courseCode == course.courseCode } == true
+
+            val buttonText = if (isEnrolled) "Drop Course" else "Add Course"
+            var actionMessage by remember { mutableStateOf("") }
+
+            Button(
+                onClick = {
+                    if (student != null) {
+                        val updatedCourses = student.currentCourses.toMutableList()
+                        if (isEnrolled) {
+                            updatedCourses.removeAll { it.courseCode == course.courseCode }
+                            actionMessage = "Course Dropped!"
+                        } else {
+                            updatedCourses.add(course)
+                            actionMessage = "Course Added!"
+                        }
+                        globalStudents[studentIndex] = student.copy(currentCourses = updatedCourses)
+                        showSuccessAlert = true
+                    }
+                },
+                modifier = Modifier.padding(bottom = 38.dp, start = 30.dp, end = 30.dp).fillMaxWidth().height(50.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = if (isEnrolled) Color(0xFFD32F2F) else Color(0xFF388E3C)),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+            ) {
+                Text(buttonText, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
-        )
+        }
         IDKAlert(
             showDialog = showSuccessAlert,
-            message = "Course Updated Successfully!",
+            message = "Course Updated Successfully!" ,
             onDismiss = {
                 showSuccessAlert = false
                 onBack()

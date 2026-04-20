@@ -23,6 +23,8 @@ import com.example.idk.R
 import androidx.compose.ui.unit.sp
 @Composable
 fun Dashboard(
+    isAdminUser: Boolean = false,
+    loggedInStudentRoll: String = "",
     onNotificationClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onLogoutClick: () -> Unit,
@@ -40,11 +42,18 @@ fun Dashboard(
     var unread by remember {mutableStateOf(value = true)}
     var searchtext by remember { mutableStateOf(value = "") }
     Column() {
+        val greetingName = if (isAdminUser) {
+            "Admin"
+        } else {
+            val studentIndex = com.example.idk.ui.components.globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
+            if (studentIndex != -1) com.example.idk.ui.components.globalStudents[studentIndex].name.split(" ")[0] else "Student"
+        }
+
         Spacer(modifier = Modifier.height(66.dp))
         Row(){
             Spacer(modifier = Modifier.width(25.dp))
             Column() {
-                Text("Hi, Vedavyas", modifier = Modifier.padding(start = 15.dp ),fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                Text("Hi, $greetingName", modifier = Modifier.padding(start = 15.dp ),fontWeight = FontWeight.Bold, fontSize = 22.sp)
                 Text("Welcome Back!!",modifier = Modifier.padding(start = 15.dp ), fontSize = 15.sp, color = Color(red = 102, green = 102,blue=102))
             }
             Spacer(modifier = Modifier.width(120.dp))
@@ -85,20 +94,25 @@ fun Dashboard(
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
-        val destinations = listOf(
+        val destinations = mutableListOf(
             "Courses" to onCoursesClick,
-            "HR Dashboard" to onHrClick,
             "Student Management" to onStudentManagementClick,
             "Students" to onStudentManagementClick,
-            "Send Alerts" to onSendAlertsClick,
             "Settings" to onSettingsClick,
             "Notifications" to onNotificationClick,
-            "Employees" to onEmployeeClick,
-            "Payslips" to onPayslipsClick,
-            "Leaves" to onLeavesClick,
-            "Add Payroll" to onAddPayrollClick,
-            "Add Employee" to onAddEmployeeClick
+            "Employees" to onEmployeeClick
         )
+
+        if (isAdminUser) {
+            destinations.addAll(listOf(
+                "HR Dashboard" to onHrClick,
+                "Send Alerts" to onSendAlertsClick,
+                "Payslips" to onPayslipsClick,
+                "Leaves" to onLeavesClick,
+                "Add Payroll" to onAddPayrollClick,
+                "Add Employee" to onAddEmployeeClick
+            ))
+        }
 
         val searchResults = if (searchtext.isNotBlank()) {
             destinations.filter { it.first.contains(searchtext, ignoreCase = true) }
@@ -175,25 +189,37 @@ fun Dashboard(
             contentDescription = "Courses",
             modifier = Modifier.fillMaxWidth().clickable{onCoursesClick()}
         )
-        Spacer(modifier = Modifier.height(26.dp))
-        Image(
-            painter = painterResource(id = R.drawable.hr),
-            contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{onHrClick()}
+        
+        if (isAdminUser) {
+            Spacer(modifier = Modifier.height(26.dp))
+            Image(
+                painter = painterResource(id = R.drawable.hr),
+                contentDescription = "HR Dashboard",
+                modifier = Modifier.fillMaxWidth().clickable{onHrClick()}
+            )
+        }
 
-        )
         Spacer(modifier = Modifier.height(26.dp))
         Image(
             painter = painterResource(id = R.drawable.studentmanagement),
-            contentDescription = "Courses",
+            contentDescription = "Student Management",
             modifier = Modifier.fillMaxWidth().clickable{onStudentManagementClick()}
-
         )
-        Spacer(modifier = Modifier.height(26.dp))
-        Image(
-            painter = painterResource(id = R.drawable.sendalerts),
-            contentDescription = "Courses",
-            modifier = Modifier.fillMaxWidth().clickable{onSendAlertsClick()}
-        )
+        
+        if (isAdminUser) {
+            Spacer(modifier = Modifier.height(26.dp))
+            Image(
+                painter = painterResource(id = R.drawable.sendalerts),
+                contentDescription = "Send Alerts",
+                modifier = Modifier.fillMaxWidth().clickable{onSendAlertsClick()}
+            )
+        } else {
+            Spacer(modifier = Modifier.height(26.dp))
+            Image(
+                painter = painterResource(id = R.drawable.employeebutton),
+                contentDescription = "Employees",
+                modifier = Modifier.fillMaxWidth().clickable{onEmployeeClick()}
+            )
+        }
     }
 }
