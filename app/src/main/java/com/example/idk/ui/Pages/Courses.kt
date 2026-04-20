@@ -21,54 +21,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.ui.layout.ContentScale
-
-data class LogisticRow(
-    var field1: String = "",
-    var field2: String = ""
-)
-data class CourseData(
-    val title: String,
-    val instructors: List<String>,
-    val credits: String,
-    val courseCode: String,
-    val lechHours: String,
-    val labHours: String,
-    val type: String,
-    val scheduleCode: String,
-    val description: String,
-    val logistics: MutableList<LogisticRow>
-)
-
-val allCourses = mutableListOf<CourseData>(
-    CourseData(
-        title = "Computer Graphics",
-        instructors = listOf("Raghavendra GS", "Veda Vyas", "Ayush Daga"),
-        credits = "4",
-        courseCode = "CS7.302",
-        type = "Elective",
-        lechHours = "3",
-        labHours = "2",
-        scheduleCode = "05-03-02",
-        description = "Advanced study of rendering pipelines, shaders, and 3D geometry...",
-        logistics = mutableListOf(
-            LogisticRow("Quiz 1", "10%"),
-            LogisticRow("Midsem", "30%"),
-            LogisticRow("Endsem", "60%")
-        )
-    ),
-    CourseData(
-        title = "Operating Systems",
-        instructors = listOf("P. Krishna Reddy"),
-        credits = "4",
-        courseCode = "CS4.201",
-        type = "Core",
-        lechHours = "3",
-        labHours = "3",
-        scheduleCode = "02-01-04",
-        description = "Comprehensive look at kernels, memory management, and file systems...",
-        logistics = mutableListOf(LogisticRow("Project", "50%"), LogisticRow("Exam", "50%"))
-    )
-)
+import com.example.idk.ui.Pages.CourseData
+import com.example.idk.ui.Pages.allCourses
 
 @Composable
 fun Courses(isAdminUser: Boolean = false, onBack: () -> Unit, onCourseClick: (String) -> Unit, addCourseClick: () -> Unit) {

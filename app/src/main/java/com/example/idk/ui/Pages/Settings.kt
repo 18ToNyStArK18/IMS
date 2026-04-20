@@ -23,13 +23,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
+import com.example.idk.ui.Pages.globalStudents
 @Composable
 fun Settings(isAdminUser: Boolean, loggedInStudentRoll: String, onBack: () -> Unit){
     //need to add multiple languages
     //need to add multiple list
     var name by remember { 
         mutableStateOf(
-            if (isAdminUser) com.example.idk.globalAdminName.value
+            if (isAdminUser) com.example.idk.ui.Pages.globalAdminName.value
             else {
                 val student = globalStudents.find { it.rollNumber == loggedInStudentRoll }
                 student?.name?.split(" ")?.get(0) ?: "Student"
@@ -264,7 +265,7 @@ fun Settings(isAdminUser: Boolean, loggedInStudentRoll: String, onBack: () -> Un
                         .clickable { 
                             DisplayNameOn = false
                             if (isAdminUser) {
-                                com.example.idk.globalAdminName.value = name
+                                com.example.idk.ui.Pages.globalAdminName.value = name
                             } else {
                                 val studentIndex = globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
                                 if (studentIndex != -1) {

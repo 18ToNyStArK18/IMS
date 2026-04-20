@@ -24,74 +24,9 @@ import com.example.idk.ui.Pages.IDKAlert
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-
-data class LeaveClass(
-    val empName: String,
-    val empId: String,
-    val department: String,
-    val designation: String,
-    val startDate: String,
-    val endDate: String,
-    val reason: String,
-    var status: String
-)
-
-val LeaveList = mutableListOf<LeaveClass>(
-    LeaveClass(
-        empName = "Erwin Smith",
-        empId = "1",
-        department = "Administration",
-        designation = "Prof",
-        startDate = "25-04-2026",
-        endDate = "30-04-2026",
-        reason = "Diplomatic meeting with the Royal Government regarding campus funding.",
-        status = "Accepted"
-    ),
-
-    LeaveClass(
-        empName = "Hange Zoë",
-        empId = "2",
-        department = "Science & Research",
-        designation = "Prof",
-        startDate = "22-04-2026",
-        endDate = "24-04-2026",
-        reason = "Off-site field research on 'Abnormal' biological specimens.",
-        status = "Pending"
-    ),
-
-    LeaveClass(
-        empName = "Levi Ackerman",
-        empId = "3",
-        department = "Security",
-        designation = "TA",
-        startDate = "21-04-2026",
-        endDate = "21-04-2026",
-        reason = "Complete sanitization of the South Wing. Deep cleaning required.",
-        status = "Accepted"
-    ),
-
-    LeaveClass(
-        empName = "Armin Arlert",
-        empId = "4",
-        department = "Library & Information",
-        designation = "AsstProf",
-        startDate = "01-05-2026",
-        endDate = "05-05-2026",
-        reason = "Archival research at the coastal outpost library.",
-        status = "Pending"
-    ),
-
-    LeaveClass(
-        empName = "Dot Pyxis",
-        empId = "5",
-        department = "Management",
-        designation = "AsstProf",
-        startDate = "28-04-2026",
-        endDate = "29-04-2026",
-        reason = "Regional Chess Tournament and Strategic Consultation.",
-        status = "Rejected"
-    )
-)
+import com.example.idk.ui.Pages.LeaveClass
+import com.example.idk.ui.Pages.LeaveList
+import com.example.idk.ui.Pages.globalEmployees
 
 @Composable
 fun Leaves(onBack: () -> Unit) {

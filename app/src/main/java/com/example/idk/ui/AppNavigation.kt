@@ -9,6 +9,10 @@ import androidx.navigation.navArgument
 import androidx.navigation.NavType
 import androidx.compose.runtime.*
 import kotlin.math.log
+import com.example.idk.ui.Pages.globalStudents
+import com.example.idk.ui.Pages.allCourses
+import com.example.idk.ui.Pages.globalEmployees
+import com.example.idk.ui.Pages.globalNotifications
 
 sealed class Screen(val route: String) {
     object Login : Screen("login")

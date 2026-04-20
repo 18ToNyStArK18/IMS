@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.example.idk.ui.Pages.NotificationData
 
 @Composable
 fun DetailedNotification(onBack: () -> Unit,notification: NotificationData,) {

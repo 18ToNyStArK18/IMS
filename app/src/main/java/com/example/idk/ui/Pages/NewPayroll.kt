@@ -21,6 +21,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import com.example.idk.ui.Pages.IDKAlert
+import com.example.idk.ui.Pages.globalEmployees
+import com.example.idk.ui.Pages.PaySlipClass
+import com.example.idk.ui.Pages.paySlipList
 @Composable
 fun NewPayroll(onBack: () -> Unit){
     var Id by remember { mutableStateOf(value = "") }

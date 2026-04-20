@@ -25,6 +25,8 @@ import androidx.compose.ui.window.PopupProperties
 import com.example.idk.R
 import androidx.compose.ui.unit.sp
 import com.example.idk.ui.Screen
+import com.example.idk.ui.Pages.globalNotifications
+import com.example.idk.ui.Pages.globalStudents
 
 @Composable
 fun Dashboard(
@@ -50,10 +52,10 @@ fun Dashboard(
     var searchtext by remember { mutableStateOf(value = "") }
     Column() {
         val greetingName = if (isAdminUser) {
-            com.example.idk.globalAdminName.value
+            com.example.idk.ui.Pages.globalAdminName.value
         } else {
-            val studentIndex = com.example.idk.ui.components.globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
-            if (studentIndex != -1) com.example.idk.ui.components.globalStudents[studentIndex].name.split(" ")[0] else "Student"
+            val studentIndex = com.example.idk.ui.Pages.globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
+            if (studentIndex != -1) com.example.idk.ui.Pages.globalStudents[studentIndex].name.split(" ")[0] else "Student"
         }
 
         Spacer(modifier = Modifier.height(66.dp))

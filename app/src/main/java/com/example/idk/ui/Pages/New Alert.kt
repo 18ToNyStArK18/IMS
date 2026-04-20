@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.example.idk.R
 import androidx.compose.foundation.text.BasicTextField
 import com.example.idk.ui.Pages.IDKAlert
+import com.example.idk.ui.Pages.NotificationData
+import com.example.idk.ui.Pages.globalNotifications
 @Composable
 fun NewAlert(onBack: () -> Unit) {
     var showSuccessAlert by remember { mutableStateOf(false) }

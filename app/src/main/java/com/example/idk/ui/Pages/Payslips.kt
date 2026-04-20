@@ -23,70 +23,9 @@ import com.example.idk.ui.Pages.IDKAlert
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-
-const val ADMIN_PIN = "1234"
-
-data class PaySlipClass(
-    val empName: String,
-    val department: String,
-    val designation: String,
-    val netAmount: String,
-    val startDate: String,
-    val empId: String,
-    var status: String,
-    var IFSC: String,
-    var BankNumber: String,
-)
-
-val paySlipList = mutableListOf<PaySlipClass>(
-    PaySlipClass(
-        empName = "Erwin Smith",
-        department = "Administration",
-        designation = "Prof",
-        netAmount = "400000.00",
-        startDate = "01-04-2026",
-        empId = "1",
-        status = "Accepted",
-        IFSC = "SCBK0000001",
-        BankNumber = "1234567"
-    ),
-
-    PaySlipClass(
-        empName = "Hange Zoë",
-        department = "Science & Research",
-        designation = "Prof",
-        netAmount = "350000.00",
-        startDate = "01-04-2026",
-        empId = "2",
-        status = "Pending",
-        IFSC = "SCBK0000002",
-        BankNumber = "1234567"
-    ),
-
-    PaySlipClass(
-        empName = "Levi Ackerman",
-        department = "Security",
-        designation = "TA",
-        netAmount = "300000.00",
-        startDate = "01-04-2026",
-        empId = "3",
-        status = "Accepted",
-        IFSC = "SCBK0000003",
-        BankNumber = "1234567"
-    ),
-
-    PaySlipClass(
-        empName = "Armin Arlert",
-        department = "Library & Information",
-        designation = "AsstProf",
-        netAmount = "250000.00",
-        startDate = "01-04-2026",
-        empId = "4",
-        status = "Pending",
-        IFSC = "SCBK0000004",
-        BankNumber = "1234567"
-    )
-)
+import com.example.idk.ui.Pages.ADMIN_PIN
+import com.example.idk.ui.Pages.PaySlipClass
+import com.example.idk.ui.Pages.paySlipList
 
 @Composable
 fun PaySlips(onBack: () -> Unit) {

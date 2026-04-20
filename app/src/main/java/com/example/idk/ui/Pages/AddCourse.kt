@@ -16,6 +16,9 @@ import com.example.idk.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.example.idk.ui.Pages.IDKAlert
+import com.example.idk.ui.Pages.LogisticRow
+import com.example.idk.ui.Pages.CourseData
+import com.example.idk.ui.Pages.allCourses
 
 
 @Composable

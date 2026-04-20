@@ -21,6 +21,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import com.example.idk.ui.Pages.IDKAlert
+import com.example.idk.ui.Pages.EmployeeDetailsClass
+import com.example.idk.ui.Pages.globalEmployees
 @Composable
 fun NewEmployeeForm(onBack: () -> Unit){
     var showSuccessAlert by remember { mutableStateOf(false) }

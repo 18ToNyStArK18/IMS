@@ -22,25 +22,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
-
-data class StudentDetailsClass(
-    val name: String,
-    val department: String,
-    val category: String, // e.g., "JEE", "DASA", "UGEE"
-    val cgpa: String,
-    val rollNumber: String,
-    val gradYear: String,
-    val bloodGroup: String,
-    val contactNo: String,
-    val mailId: String,
-    val parentName: String,
-    val parentContactNo: String,
-    val homeAddress: String,
-    val currentCourses: List<CourseData>,
-    val batchType: String,
-    val batchYear: String,
-    val branch: String,
-)
+import com.example.idk.ui.Pages.StudentDetailsClass
+import com.example.idk.ui.Pages.CourseData
+import com.example.idk.ui.Pages.globalStudents
 
 @Composable
 fun StudentDetails(isAdminUser: Boolean, data: StudentDetailsClass ,  onBack: () -> Unit , onCourseClick: (String)-> Unit) {

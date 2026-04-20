@@ -21,34 +21,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
-
-data class NotificationData(val title: String, val message: String)
-val globalNotifications = mutableListOf<NotificationData>(
-    NotificationData(
-        title = "Academic Alert",
-        message = "Mid-semester results for Numerical Algorithms (H1) have been uploaded. Please check the portal."
-    ),
-    NotificationData(
-        title = "Scout Expedition",
-        message = "Commander Erwin has called for a mandatory briefing in the Admin block. Shinzou wo Sasageyo!"
-    ),
-    NotificationData(
-        title = "Mess Update",
-        message = "Sanji has prepared a special 'Meat Feast' for the UG2K24 batch tonight. Don't be late or Luffy will eat it all."
-    ),
-    NotificationData(
-        title = "Payroll Processed",
-        message = "Your payslip for April 2026 has been generated. You can view the details in the PaySlips section."
-    ),
-    NotificationData(
-        title = "Security Emergency",
-        message = "Captain Levi has declared a 'Cleaning Emergency' in the library. Access is restricted until the floor is spotless."
-    ),
-    NotificationData(
-        title = "Hostel Notice",
-        message = "Maintenance work in the Nilgiri block is scheduled for tomorrow. Water supply may be interrupted from 10 AM to 2 PM."
-    )
-)
+import com.example.idk.ui.Pages.NotificationData
+import com.example.idk.ui.Pages.globalNotifications
 @Composable
 fun Notification(onBack: () -> Unit , onNotificationClick: (Int)->Unit) {
     // 2. Generate 10 dummy notifications

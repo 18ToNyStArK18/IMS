@@ -21,7 +21,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
-
+import com.example.idk.ui.Pages.EmployeeDetailsClass
+import com.example.idk.ui.Pages.allCourses
 
 
 
