@@ -66,7 +66,7 @@ fun EmployeeDetails(data: EmployeeDetailsClass , onBack: () -> Unit , onCourseCl
 
 
         Text(
-            "Currently Teachingd",
+            "Currently Teaching",
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(start = 35.dp)
