@@ -50,7 +50,7 @@ fun Dashboard(
     var searchtext by remember { mutableStateOf(value = "") }
     Column() {
         val greetingName = if (isAdminUser) {
-            "Admin"
+            com.example.idk.globalAdminName.value
         } else {
             val studentIndex = com.example.idk.ui.components.globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
             if (studentIndex != -1) com.example.idk.ui.components.globalStudents[studentIndex].name.split(" ")[0] else "Student"

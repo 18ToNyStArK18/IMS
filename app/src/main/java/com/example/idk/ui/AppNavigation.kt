@@ -220,6 +220,12 @@ fun AppNavigation() {
         composable(Screen.NewPayroll.route) { NewPayroll(onBack = { navController.popBackStack() }) }
         composable(Screen.NewAlert.route) { NewAlert(onBack = { navController.popBackStack() }) }
         composable(Screen.AddCourse.route) { AddCourse(onBack = { navController.popBackStack() }) }
-        composable(Screen.Settings.route) { Settings(onBack = { navController.popBackStack() }) }
+        composable(Screen.Settings.route) { 
+            Settings(
+                isAdminUser = isAdminUser,
+                loggedInStudentRoll = loggedInStudentRoll,
+                onBack = { navController.popBackStack() }
+            ) 
+        }
     }
 }

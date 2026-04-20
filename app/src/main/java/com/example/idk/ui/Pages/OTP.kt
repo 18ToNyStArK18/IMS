@@ -74,11 +74,24 @@ fun OtpBox(
 fun AuthPopup(onDismiss: () -> Unit, onOtpSubmit: (String) -> Unit) {
     val otpValues = remember { mutableStateListOf("", "", "", "") }
     val focusRequesters = remember { List(4) { FocusRequester() } }
+    var timeLeft by remember { mutableStateOf(180) }
 
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(1000L)
         focusRequesters[0].requestFocus()
     }
+
+    LaunchedEffect(Unit) {
+        while (timeLeft > 0) {
+            kotlinx.coroutines.delay(1000L)
+            timeLeft--
+        }
+        onDismiss()
+    }
+
+    val minutes = timeLeft / 60
+    val seconds = timeLeft % 60
+    val timeString = "${minutes}:${seconds.toString().padStart(2, '0')}"
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -128,7 +141,7 @@ fun AuthPopup(onDismiss: () -> Unit, onOtpSubmit: (String) -> Unit) {
                 }
 
                 Text(
-                    text = "8:12",
+                    text = timeString,
                     fontSize = 40.sp,
                     fontWeight = FontWeight.Bold
                 )

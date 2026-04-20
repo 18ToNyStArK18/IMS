@@ -248,7 +248,12 @@ fun PaySlips(onBack: () -> Unit) {
 
         if (showPinDialog) {
             AuthPopup(
-                onDismiss = { showPinDialog = false },
+                onDismiss = { 
+                    showPinDialog = false 
+                    alertTitle = "Rejected"
+                    msg = "Action Rejected (Timeout/Cancelled)"
+                    showSuccessAlert = true
+                },
                 onOtpSubmit = { pin ->
                     showPinDialog = false
                     if (pin == ADMIN_PIN) {

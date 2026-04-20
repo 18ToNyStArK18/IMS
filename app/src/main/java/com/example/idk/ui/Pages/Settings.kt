@@ -24,10 +24,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
 @Composable
-fun Settings(onBack: () -> Unit){
+fun Settings(isAdminUser: Boolean, loggedInStudentRoll: String, onBack: () -> Unit){
     //need to add multiple languages
     //need to add multiple list
-    var name by remember{ mutableStateOf(value="Vedavyas") }
+    var name by remember { 
+        mutableStateOf(
+            if (isAdminUser) com.example.idk.globalAdminName.value
+            else {
+                val student = globalStudents.find { it.rollNumber == loggedInStudentRoll }
+                student?.name?.split(" ")?.get(0) ?: "Student"
+            }
+        ) 
+    }
     var notificationOn by remember { mutableStateOf(value=false) }
     var LocationOn by remember { mutableStateOf(value=false) }
     var LanguageOn by remember { mutableStateOf(value=false) }
@@ -253,7 +261,24 @@ fun Settings(onBack: () -> Unit){
                     contentDescription = null,
                     modifier = Modifier
                         .padding(end = 61.dp, top = 3.dp)
-                        .clickable { DisplayNameOn = false }
+                        .clickable { 
+                            DisplayNameOn = false
+                            if (isAdminUser) {
+                                com.example.idk.globalAdminName.value = name
+                            } else {
+                                val studentIndex = globalStudents.indexOfFirst { it.rollNumber == loggedInStudentRoll }
+                                if (studentIndex != -1) {
+                                    val oldName = globalStudents[studentIndex].name
+                                    val parts = oldName.split(" ", limit = 2)
+                                    val newFullName = if (parts.size > 1) {
+                                        name + " " + parts[1]
+                                    } else {
+                                        name
+                                    }
+                                    globalStudents[studentIndex] = globalStudents[studentIndex].copy(name = newFullName)
+                                }
+                            }
+                        }
                 )
             }
         }
