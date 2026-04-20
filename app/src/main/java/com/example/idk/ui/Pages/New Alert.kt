@@ -76,7 +76,7 @@ fun NewAlert(onBack: () -> Unit) {
                 onValueChange = { content = it },
                 modifier = Modifier
                     .width(380.dp)
-                    .height(150.dp)
+                    .height(250.dp)
                     .padding(start = 65.dp, bottom = 50.dp , top = 50.dp),
                 maxLines = 8
             )

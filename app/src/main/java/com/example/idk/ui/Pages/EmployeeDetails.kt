@@ -28,7 +28,7 @@ import com.example.idk.ui.Pages.allCourses
 
 
 @Composable
-fun EmployeeDetails(data: EmployeeDetailsClass , onBack: () -> Unit , onCourseClick: (String) -> Unit) {
+fun EmployeeDetails(data: EmployeeDetailsClass, isAdminUser: Boolean = false, onBack: () -> Unit , onCourseClick: (String) -> Unit) {
     val enrolledCourses = remember(data.currentCourses) {
         data.currentCourses
             .split(",")
@@ -61,7 +61,7 @@ fun EmployeeDetails(data: EmployeeDetailsClass , onBack: () -> Unit , onCourseCl
             )
         }
         Spacer(modifier = Modifier.height(27.dp))
-        EmpdetailsCard(data)
+        EmpdetailsCard(data, isAdminUser)
         Spacer(modifier = Modifier.height(37.dp))
 
 
@@ -88,7 +88,7 @@ fun EmployeeDetails(data: EmployeeDetailsClass , onBack: () -> Unit , onCourseCl
 }
 
 @Composable
-fun EmpdetailsCard(data: EmployeeDetailsClass) {
+fun EmpdetailsCard(data: EmployeeDetailsClass, isAdminUser: Boolean = false) {
     Box(modifier = Modifier.padding(start = 35.dp)) {
         Image(
             painter = painterResource(id = R.drawable.empdetailscard),
@@ -124,7 +124,7 @@ fun EmpdetailsCard(data: EmployeeDetailsClass) {
             Row(
             ) {
                 DetailBox(text = data.designation)
-                DetailBox(text = data.salary)
+                DetailBox(text = if (isAdminUser) data.salary else data.contactEmail)
             }
 
             Row(
@@ -155,22 +155,24 @@ fun EmpdetailsCard(data: EmployeeDetailsClass) {
                 textAlign = TextAlign.Center
             )
         }
-        Box(modifier = Modifier.padding(start = 290.dp, top = 143.dp)) {
+        if (isAdminUser) {
+            Box(modifier = Modifier.padding(start = 290.dp, top = 143.dp)) {
 
-            Image(
-                painter = painterResource(id = R.drawable.leaves),
-                contentDescription = null,
+                Image(
+                    painter = painterResource(id = R.drawable.leaves),
+                    contentDescription = null,
 
+                    )
+                Text(
+                    text = data.leavesLeft,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(76.dp)
+                        .padding(top = 14.dp),
+                    textAlign = TextAlign.Center
                 )
-            Text(
-                text = data.leavesLeft,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .width(76.dp)
-                    .padding(top = 14.dp),
-                textAlign = TextAlign.Center
-            )
+            }
         }
     }
 }

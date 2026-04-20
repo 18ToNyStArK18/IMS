@@ -152,6 +152,7 @@ fun AppNavigation() {
             if (selectedEmp != null) {
                 EmployeeDetails(
                     data = selectedEmp,
+                    isAdminUser = isAdminUser,
                     onCourseClick = { code ->
                         navController.navigate(Screen.CourseDetails.createRoute(code))
                     },
