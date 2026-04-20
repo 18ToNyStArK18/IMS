@@ -367,10 +367,10 @@ val LeaveList = mutableListOf<LeaveClass>(
         empId = "3",
         department = "Security",
         designation = "TA",
-        startDate = "21-04-2026",
-        endDate = "21-04-2026",
+        startDate = "17-04-2026",
+        endDate = "10-05-2026",
         reason = "Complete sanitization of the South Wing. Deep cleaning required.",
-        status = "Accepted"
+        status = "Pending"
     ),
 
     LeaveClass(

@@ -40,6 +40,41 @@ fun Employee(isAdminUser: Boolean = false, onBack: () -> Unit, onEmployeeClick: 
     val employees = remember { globalEmployees.toMutableStateList() }
     val filterStatus = remember { mutableStateListOf<String>() }
     val filterDesignation = remember { mutableStateListOf<String>() }
+    
+    LaunchedEffect(Unit) {
+        val currentDate = java.time.LocalDate.now()
+        val formatter = java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy")
+        
+        for (i in globalEmployees.indices) {
+            val emp = globalEmployees[i]
+            var isInactive = false
+            
+            val empLeaves = com.example.idk.ui.Pages.LeaveList.filter { 
+                it.empId == emp.empId && it.status == "Accepted" 
+            }
+            
+            for (leave in empLeaves) {
+                try {
+                    val startDate = java.time.LocalDate.parse(leave.startDate, formatter)
+                    val endDate = java.time.LocalDate.parse(leave.endDate, formatter)
+                    if (!currentDate.isBefore(startDate) && !currentDate.isAfter(endDate)) {
+                        isInactive = true
+                        break
+                    }
+                } catch (e: Exception) {}
+            }
+            
+            val newStatus = if (isInactive) "Inactive" else "Active"
+            if (emp.status != newStatus) {
+                globalEmployees[i] = emp.copy(status = newStatus)
+                val localIndex = employees.indexOfFirst { it.empId == emp.empId }
+                if (localIndex != -1) {
+                    employees[localIndex] = employees[localIndex].copy(status = newStatus)
+                }
+            }
+        }
+    }
+    
     val employeeFilter = employees.filter { employee ->
         val matchesSearch = employee.name.contains(searchtext, ignoreCase = true) ||
                 employee.empId.contains(searchtext) || searchtext == ""

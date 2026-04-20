@@ -35,7 +35,7 @@ fun Students(onBack: () -> Unit , onStudentSelect:(String) -> Unit) {
     val filteredStudents = globalStudents.filter { student ->
         val matchesSearch = student.name.contains(searchtext, ignoreCase = true) ||
                 student.rollNumber.contains(searchtext) || searchtext == ""
-        val matchesBranch = branch.isEmpty() || branch.contains(student.department)
+        val matchesBranch = branch.isEmpty() || branch.contains(student.branch)
         val matchesCategory = category.isEmpty() || category.contains(student.category)
         val combinedBatch = student.batchType + student.batchYear
         val matchesBatch = batch.isEmpty() || batch.contains(combinedBatch)

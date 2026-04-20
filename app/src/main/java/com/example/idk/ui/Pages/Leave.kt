@@ -172,17 +172,22 @@ fun Leaves(onBack: () -> Unit) {
                         if (empIndex != -1) {
                             val leavesLeftInt = globalEmployees[empIndex].leavesLeft.toIntOrNull() ?: 0
                             
+                            var isCurrentlyOnLeave = false
                             val requestedDays = try {
                                 val formatter = java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy")
                                 val startDate = java.time.LocalDate.parse(Leave.startDate, formatter)
                                 val endDate = java.time.LocalDate.parse(Leave.endDate, formatter)
+                                
+                                val currentDate = java.time.LocalDate.now()
+                                isCurrentlyOnLeave = !currentDate.isBefore(startDate) && !currentDate.isAfter(endDate)
+                                
                                 val days = java.time.temporal.ChronoUnit.DAYS.between(startDate, endDate).toInt()
                                 if (days < 0) 0 else days + 1
                             } catch (e: Exception) { 1 }
 
                             if (leavesLeftInt >= requestedDays) {
                                 globalEmployees[empIndex] = globalEmployees[empIndex].copy(
-                                    status = "Inactive",
+                                    status = if (isCurrentlyOnLeave) "Inactive" else "Active",
                                     leavesLeft = (leavesLeftInt - requestedDays).toString()
                                 )
                                 val index = slips.indexOf(Leave)
