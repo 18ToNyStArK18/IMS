@@ -203,7 +203,7 @@ fun CourseDetiledPage(course: CourseData, onBack: () -> Unit, isAdminUser: Boole
                     }
                 },
                 modifier = Modifier.padding(bottom = 38.dp, start = 30.dp, end = 30.dp).fillMaxWidth().height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = if (isEnrolled) Color(0xFFD32F2F) else Color(0xFF388E3C)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Black),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
             ) {
                 Text(buttonText, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)

@@ -16,6 +16,9 @@ import androidx.compose.ui.unit.dp
 // IMPORTANT: This import connects your code to your 'res' folder
 import com.example.idk.R
 
+import com.example.idk.ui.Pages.userCredentials
+import androidx.compose.ui.graphics.Color
+
 @Composable
 fun LoginBox(
     onLoginClick: (String, String) -> Unit
@@ -23,6 +26,7 @@ fun LoginBox(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var eye by remember { mutableStateOf(value = false) }
+    var errorMessage by remember { mutableStateOf("") }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -121,7 +125,15 @@ fun LoginBox(
             }
         }
 
-        Spacer(modifier = Modifier.height(45.dp))
+        if (errorMessage.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = errorMessage,
+                color = Color.Red
+            )
+        }
+
+        Spacer(modifier = Modifier.height(15.dp))
 
        //login button
         Image(
@@ -130,9 +142,16 @@ fun LoginBox(
             modifier = Modifier
                 .size(width = 221.dp, height = 65.dp)
                 .clickable(enabled = !username.isEmpty() && password.length>=6) {
-                    onLoginClick(username, password)
-                    username = ""
-                    password = ""
+                    val credential = userCredentials.find { it.email == username || it.rollNumber == username || it.email.substringBefore("@") == username}
+                    if (credential != null && credential.password == password) {
+                        val passId = if (credential.role == "admin") "admin" else credential.rollNumber
+                        onLoginClick(passId, password)
+                        username = ""
+                        password = ""
+                        errorMessage = ""
+                    } else {
+                        errorMessage = "Invalid email or password"
+                    }
                 }
         )
 
