@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
+import com.example.idk.ui.Pages.IDKAlert
 
 data class EmployeeDetailsClass(
     val name: String,
@@ -133,7 +134,7 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
         val matchesFilterDesignation = filterDesignation.isEmpty() || filterDesignation.contains(employee.designation)
         matchesSearch && matchesFilterStatus && matchesFilterDesignation
     }
-
+    var showSuccessAlert by remember { mutableStateOf(false) }
     Column(){
         Box(
             modifier = Modifier
@@ -275,9 +276,17 @@ fun Employee(onBack: () -> Unit , onEmployeeClick: (String)->Unit){
                         val globalIndex = globalEmployees.indexOf(Leave)
                         globalEmployees.removeAt(globalIndex)
                     }
+                    showSuccessAlert = true
                 }, onClick = {onEmployeeClick(Leave.empId)})
             }
         }
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Employee Deleted Successfully!",
+            onDismiss = {
+                showSuccessAlert = false
+            }
+        )
     }
 }
 @Composable
@@ -302,5 +311,6 @@ fun EmployeeCard(data: EmployeeDetailsClass, onDelete: (String) -> Unit , onClic
                 onDelete("Delete")
             }
         )
+
     }
 }

@@ -22,10 +22,10 @@ fun IDKAlert(
                 }
             },
             title = {
-                Text(text = "Success!", fontWeight = FontWeight.Bold)
+                Text(text = "Success!", fontWeight = FontWeight.Bold , color = Color.Black)
             },
             text = {
-                Text(text = message)
+                Text(text = message , color = Color.Black)
             },
             containerColor = Color.White,
             shape = RoundedCornerShape(15.dp)

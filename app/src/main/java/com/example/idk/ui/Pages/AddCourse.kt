@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.example.idk.ui.Pages.IDKAlert
 
 
 @Composable
@@ -22,7 +23,7 @@ fun AddCourse(onBack: () -> Unit) {
     val logisticsList = remember {
         mutableStateListOf<LogisticRow>()
     }
-
+    var showSuccessAlert by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
     var des by remember { mutableStateOf("") }
@@ -235,8 +236,16 @@ fun AddCourse(onBack: () -> Unit) {
                         logistics = logisticsList.toMutableList()
                     )
                     allCourses.add(newCourse)
-                    onBack()
+                    showSuccessAlert = true
                 }
+        )
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Course Added Succesfully",
+            onDismiss = {
+                showSuccessAlert = false
+                onBack()
+            }
         )
     }
 }

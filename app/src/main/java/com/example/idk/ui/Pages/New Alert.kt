@@ -11,10 +11,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.idk.R
 import androidx.compose.foundation.text.BasicTextField
-
+import com.example.idk.ui.Pages.IDKAlert
 @Composable
 fun NewAlert(onBack: () -> Unit) {
-
+    var showSuccessAlert by remember { mutableStateOf(false) }
     var title by remember{mutableStateOf(value = "")}
     var content by remember { mutableStateOf("") }
     Column(){
@@ -88,10 +88,17 @@ fun NewAlert(onBack: () -> Unit) {
                     message = content,
                 )
                 globalNotifications.add(alert)
+                showSuccessAlert = true
+            }
+        )
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Alert Sent Succesfully",
+            onDismiss = {
+                showSuccessAlert = false
                 onBack()
             }
         )
-
     }
 
 

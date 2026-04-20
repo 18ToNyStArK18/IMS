@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.idk.R
+import com.example.idk.ui.Pages.IDKAlert
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -87,6 +88,8 @@ val paySlipList = mutableListOf<PaySlipClass>(
 
 @Composable
 fun PaySlips(onBack: () -> Unit) {
+    var showSuccessAlert by remember { mutableStateOf(false) }
+    var msg by remember { mutableStateOf(value = "") }
     var searchtext by remember { mutableStateOf(value = "") }
     var isFilter by remember { mutableStateOf(value = false) }
     val slips = remember { paySlipList.toMutableStateList() }
@@ -227,10 +230,18 @@ fun PaySlips(onBack: () -> Unit) {
                         val slipindex = slips.indexOf(payslip)
                         slips[slipindex] = payslip.copy(status = newStatus)
                     }
-
+                    showSuccessAlert = true;
+                    msg = "Payslip ${newStatus} Successfully";
                 })
             }
         }
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = msg,
+            onDismiss = {
+                showSuccessAlert = false
+            }
+        )
     }
 }
 

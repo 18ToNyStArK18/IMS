@@ -18,10 +18,12 @@ import androidx.compose.ui.unit.sp
 import com.example.idk.R
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.example.idk.ui.Pages.IDKAlert
 
 
 @Composable
 fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
+    var showSuccessAlert by remember { mutableStateOf(false) }
     val logisticsList = remember { course.logistics.toMutableStateList() }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
     {
@@ -163,6 +165,15 @@ fun CourseDetiledPage(course: CourseData,onBack: () -> Unit){
             modifier = Modifier.padding(bottom = 38.dp,start= 30.dp ).clickable {
                 course.logistics.clear()
                 course.logistics.addAll(logisticsList)
+                showSuccessAlert = true
+            }
+        )
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Course Updated Successfully!",
+            onDismiss = {
+                showSuccessAlert = false
+                onBack()
             }
         )
     }

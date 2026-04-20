@@ -20,9 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
-
+import com.example.idk.ui.Pages.IDKAlert
 @Composable
 fun NewEmployeeForm(onBack: () -> Unit){
+    var showSuccessAlert by remember { mutableStateOf(false) }
     var FirstName by remember { mutableStateOf(value = "") }
     var LastName by remember { mutableStateOf(value = "") }
     var ContactEmail by remember { mutableStateOf(value = "") }
@@ -265,6 +266,14 @@ fun NewEmployeeForm(onBack: () -> Unit){
                     contactEmail = ContactEmail
                 )
                 globalEmployees.add(emp)
+                showSuccessAlert = true
+            }
+        )
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Employee Added Successfully!",
+            onDismiss = {
+                showSuccessAlert = false
                 onBack()
             }
         )

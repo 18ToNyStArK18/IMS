@@ -20,7 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.vector.DefaultTrimPathEnd
 import androidx.compose.ui.modifier.modifierLocalConsumer
-
+import com.example.idk.ui.Pages.IDKAlert
 @Composable
 fun NewPayroll(onBack: () -> Unit){
     var Id by remember { mutableStateOf(value = "") }
@@ -32,6 +32,7 @@ fun NewPayroll(onBack: () -> Unit){
     var AccountNumber by remember { mutableStateOf(value = "") }
     var IFSCCode by remember { mutableStateOf(value = "") }
     var StartDay by remember { mutableStateOf(value = "") }
+    var showSuccessAlert by remember { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){
         Box(
             modifier = Modifier
@@ -253,7 +254,15 @@ fun NewPayroll(onBack: () -> Unit){
                     )
                     paySlipList.add(newPaySlip)
                 }
-                onBack()
+                showSuccessAlert = true
+            }
+        )
+        IDKAlert(
+            showDialog = showSuccessAlert,
+            message = "Payroll Added Successfully!",
+            onDismiss = {
+                showSuccessAlert = false
+                onBack() // Sends you back to the grid to see your new course
             }
         )
     }
