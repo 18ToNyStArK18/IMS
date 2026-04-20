@@ -43,7 +43,7 @@ data class StudentDetailsClass(
 )
 
 @Composable
-fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseClick: (String)-> Unit) {
+fun StudentDetails(isAdminUser: Boolean, data: StudentDetailsClass ,  onBack: () -> Unit , onCourseClick: (String)-> Unit) {
     var showDialog by remember { mutableStateOf(false) }
     var showSuccessAlert by remember { mutableStateOf(false) }
 
@@ -69,15 +69,17 @@ fun StudentDetails(data: StudentDetailsClass ,  onBack: () -> Unit , onCourseCli
                 modifier = Modifier.align(Alignment.Center),
                 fontSize = 25.sp
             )
-            Image(
-                painter = painterResource(id = R.drawable.edit),
-                contentDescription = "edit",
-                modifier = Modifier
-                    .padding(end = 35.dp)
-                    .size(45.dp)
-                    .align(Alignment.CenterEnd)
-                    .clickable { showDialog = true }
-            )
+            if (isAdminUser) {
+                Image(
+                    painter = painterResource(id = R.drawable.edit),
+                    contentDescription = "edit",
+                    modifier = Modifier
+                        .padding(end = 35.dp)
+                        .size(45.dp)
+                        .align(Alignment.CenterEnd)
+                        .clickable { showDialog = true }
+                )
+            }
 
         }
         Spacer(modifier = Modifier.height(27.dp))

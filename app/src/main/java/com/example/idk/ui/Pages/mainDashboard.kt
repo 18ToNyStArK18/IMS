@@ -4,6 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,6 +24,8 @@ import androidx.compose.ui.window.PopupProperties
 // IMPORTANT: This import connects your code to your 'res' folder
 import com.example.idk.R
 import androidx.compose.ui.unit.sp
+import com.example.idk.ui.Screen
+
 @Composable
 fun Dashboard(
     isAdminUser: Boolean = false,
@@ -36,7 +41,9 @@ fun Dashboard(
     onPayslipsClick: () -> Unit,
     onLeavesClick: () -> Unit,
     onAddPayrollClick: () -> Unit,
-    onAddEmployeeClick: () -> Unit
+    onAddEmployeeClick: () -> Unit,
+    onDetailNotificationClick: (Int) -> Unit,
+    onStudentSelect: (String) -> Unit
 ){
 
     var unread by remember {mutableStateOf(value = true)}
@@ -57,22 +64,33 @@ fun Dashboard(
                 Text("Welcome Back!!",modifier = Modifier.padding(start = 15.dp ), fontSize = 15.sp, color = Color(red = 102, green = 102,blue=102))
             }
             Spacer(modifier = Modifier.width(120.dp))
-            if(!unread) {
-                Image(
-                    painter = painterResource(id = R.drawable.bell),
-                    contentDescription = "Bell_Icon",
-                    modifier = Modifier
-                        .size(34.dp, 34.dp)
-                        .clickable {onNotificationClick()}
-                )
+            if (isAdminUser) {
+                if(!unread) {
+                    Image(
+                        painter = painterResource(id = R.drawable.bell),
+                        contentDescription = "Bell_Icon",
+                        modifier = Modifier
+                            .size(34.dp, 34.dp)
+                            .clickable {onNotificationClick()}
+                    )
+                }
+                else{
+                    Image(
+                        painter = painterResource(id = R.drawable.bell_unread),
+                        contentDescription = "Bell_Icon",
+                        modifier = Modifier
+                            .size(34.dp, 34.dp)
+                            .clickable {onNotificationClick()}
+                    )
+                }
             }
-            else{
+            else {
                 Image(
-                    painter = painterResource(id = R.drawable.bell_unread),
-                    contentDescription = "Bell_Icon",
+                    painter = painterResource(id = R.drawable.userprofile),
+                    contentDescription = "User_Profile",
                     modifier = Modifier
                         .size(34.dp, 34.dp)
-                        .clickable {onNotificationClick()}
+                        .clickable {onStudentSelect(loggedInStudentRoll)}
                 )
             }
             Spacer(modifier = Modifier.width(15.dp))
@@ -183,6 +201,31 @@ fun Dashboard(
                 }
             }
         }
+
+        if (!isAdminUser) {
+            Box(modifier = Modifier.padding(start = 45.dp) ){
+                Image(
+                    painter = painterResource(id=R.drawable.studentalerts),
+                    contentDescription = null,
+                )
+                
+                if (globalNotifications.isNotEmpty()) {
+                    Box(modifier = Modifier.padding(top = 66.dp).width(360.dp).height(170.dp)) {
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            itemsIndexed(globalNotifications.reversed()) { index, notification ->
+                                NotificationCard(
+                                    data = notification,
+                                    onClick = {onDetailNotificationClick(globalNotifications.size - index - 1)}
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         Spacer(modifier = Modifier.height(35.dp))
         Image(
             painter = painterResource(id = R.drawable.courses),
@@ -199,13 +242,15 @@ fun Dashboard(
             )
         }
 
-        Spacer(modifier = Modifier.height(26.dp))
-        Image(
-            painter = painterResource(id = R.drawable.studentmanagement),
-            contentDescription = "Student Management",
-            modifier = Modifier.fillMaxWidth().clickable{onStudentManagementClick()}
-        )
-        
+        if (isAdminUser) {
+            Spacer(modifier = Modifier.height(26.dp))
+            Image(
+                painter = painterResource(id = R.drawable.studentmanagement),
+                contentDescription = "Student Management",
+                modifier = Modifier.fillMaxWidth().clickable { onStudentManagementClick() }
+            )
+        }
+
         if (isAdminUser) {
             Spacer(modifier = Modifier.height(26.dp))
             Image(

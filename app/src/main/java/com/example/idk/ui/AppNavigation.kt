@@ -91,7 +91,12 @@ fun AppNavigation() {
                 onPayslipsClick = { navController.navigate(Screen.PaySlips.route) },
                 onLeavesClick = { navController.navigate(Screen.Leaves.route) },
                 onAddPayrollClick = { navController.navigate(Screen.NewPayroll.route) },
-                onAddEmployeeClick = { navController.navigate(Screen.NewEmployeeForm.route) }
+                onAddEmployeeClick = { navController.navigate(Screen.NewEmployeeForm.route) },
+                onDetailNotificationClick = { index ->
+                    navController.navigate(Screen.DetailedNotification.createRoute(index))
+                },
+                onStudentSelect = {roll ->
+                    navController.navigate(Screen.StudentDetails.createRoute(roll))}
             )
         }
 
@@ -113,6 +118,7 @@ fun AppNavigation() {
 
             if (SelectedUser != null) {
                 StudentDetails(
+                    isAdminUser = isAdminUser,
                     data = SelectedUser,
                     onBack = { navController.popBackStack() },
                     onCourseClick = { code ->
