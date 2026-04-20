@@ -135,7 +135,7 @@ fun Students(onBack: () -> Unit , onStudentSelect:(String) -> Unit) {
         val combinedBatch = student.batchType + student.batchYear
         val matchesBatch = batch.isEmpty() || batch.contains(combinedBatch)
         matchesSearch && matchesBranch && matchesCategory && matchesBatch
-    }
+    }.sortedWith(compareBy({ it.batchType }, { it.batchYear }))
     Column() {
         Box(
             modifier = Modifier

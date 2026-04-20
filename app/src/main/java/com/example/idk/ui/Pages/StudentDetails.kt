@@ -126,9 +126,6 @@ fun StudentDetails(isAdminUser: Boolean, data: StudentDetailsClass ,  onBack: ()
 
                     val newGradYear = if (newType == "Alumni") {
                         "N/A"
-                    } else if (prevYearInt != null && prevGradYearInt != null && newYearInt != null) {
-                        val diff = newYearInt - prevYearInt
-                        (prevGradYearInt + diff).toString()
                     } else if (newYearInt != null) {
                         (newYearInt + if (newType == "UG") 4 else 2).toString()
                     } else {
